@@ -1,11 +1,11 @@
 // Off-Plan Studio · web y portfolio interactivo (esqueleto, paso 4 del PLAN).
 // La película de tramos sigue la skill web-fluida: imagen quieta debajo, dos <video> que se alternan,
 // arranque cuando el primer fotograma está en pantalla, precarga con fetch → blob y plan B si no arranca.
-import { TEXTOS, GALERIA } from "./textos.js?v=202612121716";
-import { TOURS } from "./tours360.js?v=202612121716";
-import { Panorama, traer } from "./panorama.js?v=202612121716";
-import * as sonido from "./sonido.js?v=202612121716";
-import { PLANTA5 } from "./planta5.js?v=202612121716";
+import { TEXTOS, GALERIA } from "./textos.js?v=202612121753";
+import { TOURS } from "./tours360.js?v=202612121753";
+import { Panorama, traer } from "./panorama.js?v=202612121753";
+import * as sonido from "./sonido.js?v=202612121753";
+import { PLANTA5 } from "./planta5.js?v=202612121753";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -577,4 +577,4 @@ if (new URLSearchParams(location.search).get("sala") === "distribuidor") {
 }
 
 // prueba automática del recorrido (solo en local, con ?autoprueba=<puerto>)
-if (new URLSearchParams(location.search).has("autoprueba")) import("./autoprueba.js?v=202612121716");
+if (new URLSearchParams(location.search).has("autoprueba")) import("./autoprueba.js?v=202612121753");

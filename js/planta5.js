@@ -7,12 +7,12 @@
 // En cuanto haya un punto relleno, la leyenda cambia a «Pulsa un punto para ver su render o su 360».
 export const PLANTA5 = [
   { img: "media/planta5/cocina.webp", es: "Cocina", en: "Kitchen" }, // render 1 · R1b
-  null, // render 2
+  { img: "media/planta5/salon.webp", es: "Salón", en: "Living room" }, // render 2 · R2
   { img: "media/planta5/suite.webp", es: "Suite", en: "Master bedroom" }, // render 3 · R3
-  null, // render 4
+  { img: "media/planta5/bano.webp", es: "Baño", en: "Bathroom" }, // render 4 · R4
   { img: "media/planta5/dormitorio.webp", es: "Dormitorio", en: "Bedroom" }, // render 5 · R5
   { img: "media/planta5/terraza.webp", es: "Terraza", en: "Terrace" }, // render 6 · R6
-  null, // render 7
+  { img: "media/planta5/galeria.webp", es: "Galería", en: "Gallery" }, // render 7 · R7
   null, // 360 1
   null, // 360 2
   null, // 360 3
