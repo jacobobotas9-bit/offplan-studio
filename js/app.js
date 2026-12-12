@@ -1,11 +1,11 @@
 // Off-Plan Studio · web y portfolio interactivo (esqueleto, paso 4 del PLAN).
 // La película de tramos sigue la skill web-fluida: imagen quieta debajo, dos <video> que se alternan,
 // arranque cuando el primer fotograma está en pantalla, precarga con fetch → blob y plan B si no arranca.
-import { TEXTOS, GALERIA } from "./textos.js?v=202612122157";
-import { TOURS } from "./tours360.js?v=202612122157";
-import { Panorama, traer } from "./panorama.js?v=202612122157";
-import * as sonido from "./sonido.js?v=202612122157";
-import { PLANTA5 } from "./planta5.js?v=202612122157";
+import { TEXTOS, GALERIA } from "./textos.js?v=202612122233";
+import { TOURS } from "./tours360.js?v=202612122233";
+import { Panorama, traer } from "./panorama.js?v=202612122233";
+import * as sonido from "./sonido.js?v=202612122233";
+import { PLANTA5 } from "./planta5.js?v=202612122233";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -58,7 +58,7 @@ const portadaVideo = $("#portadaVideo");
 const pantallaGrande = () => innerWidth * devicePixelRatio > 2000 && !ahorroDatos();
 // Móvil en vertical (2026-12-12): cada tramo y su imagen de llegada van en vertical (_v) cuando ya están hechos con la casa
 // v10 (VERTICAL_HECHO); los demás, en horizontal, enteros y sin recortar (franjas arriba y abajo), con un aviso de girar el móvil.
-const VERTICAL_HECHO = new Set(["portada", "t1_entrada", "distribuidor"]);
+const VERTICAL_HECHO = new Set(["portada", "t1_entrada", "distribuidor", "t4_maqueta", "maqueta"]);
 const oDe = (n) => (orientacion() === "v" && VERTICAL_HECHO.has(n) ? "v" : "h");
 function ponerPortada() {
   const o = oDe("portada");
@@ -583,4 +583,4 @@ if (new URLSearchParams(location.search).get("sala") === "distribuidor") {
 }
 
 // prueba automática del recorrido (solo en local, con ?autoprueba=<puerto>)
-if (new URLSearchParams(location.search).has("autoprueba")) import("./autoprueba.js?v=202612122157");
+if (new URLSearchParams(location.search).has("autoprueba")) import("./autoprueba.js?v=202612122233");
