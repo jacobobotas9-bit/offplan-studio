@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Off-Plan Studio</title>
+<meta name="description" content="Renders, tours 360 y vídeos para vender tu promoción sobre plano.">
+<meta name="theme-color" content="#f2f2ef">
+<meta name="robots" content="noindex">
+<link rel="preload" href="fuentes/Jost-variable.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="media/e_portada_h_hd.webp" as="image" fetchpriority="high" media="(orientation: landscape)">
+<link rel="preload" href="media/e_portada_v.webp" as="image" fetchpriority="high" media="(orientation: portrait)">
+<link rel="icon" href="img/offplan_monograma_negro.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/estilo.css?v=202612121716">
+</head>
+<body>
+
+<header class="barra" id="barra">
+  <a class="barra-logo" href="#portada" aria-label="Off-Plan Studio"><img src="img/offplan_principal_negro.svg" alt="Off-Plan Studio" width="160" height="38"></a>
+  <nav class="barra-nav" id="menu" aria-label="Principal">
+    <button class="enlace" data-abrir-showroom data-t="nav.portfolio">Portfolio</button>
+    <a href="#galeria" data-t="nav.galeria">Galería</a>
+    <a href="#quienes" data-t="nav.quienes">Quiénes somos</a>
+    <a href="#contacto" data-t="nav.contacto">Contacto</a>
+  </nav>
+  <div class="barra-der">
+    <button class="idioma" id="idioma" aria-label="Cambiar idioma">EN</button>
+    <button class="menu-boton" id="menuBoton" aria-expanded="false" aria-controls="menu" data-t="nav.menu">Menú</button>
+  </div>
+</header>
+
+<main>
+  <section class="portada" id="portada">
+    <video class="portada-video" id="portadaVideo" muted playsinline loop autoplay preload="auto"
+           poster="media/e_portada_h_hd.webp" aria-hidden="true"></video>
+    <div class="portada-contenido">
+      <img class="portada-logo" src="img/offplan_vertical_negro.svg" alt="Off-Plan Studio" width="200" height="140">
+      <p class="portada-sub" data-t="portada.sub">Renders, tours 360 y vídeos para vender tu promoción sobre plano.</p>
+      <button class="explora" data-abrir-showroom>
+        <span data-t="portada.explora">Explora nuestro portfolio interactivo</span>
+        <svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      </button>
+    </div>
+    <a class="boton-contacto" href="#contacto" data-t="portada.contacto">Contáctanos</a>
+  </section>
+
+  <section class="seccion" id="galeria">
+    <div class="cabecera">
+      <h2 data-t="galeria.titulo">Galería</h2>
+      <p data-t="galeria.sub">Trabajos reales del estudio, en Madrid.</p>
+    </div>
+    <div class="rejilla" id="rejilla"></div>
+    <a class="ver-todos" href="trabajos.html" data-t="galeria.todos">Ver todos los trabajos</a>
+  </section>
+
+  <section class="seccion" id="quienes">
+    <div class="cabecera"><h2 data-t="quienes.titulo">Quiénes somos</h2></div>
+    <div class="dos">
+      <div class="texto">
+        <p data-t="quienes.texto"></p>
+        <p class="tenue" data-t="quienes.para"></p>
+      </div>
+      <div class="tabla">
+        <h3 data-t="serv.titulo">Lo que hacemos</h3>
+        <dl>
+          <div><dt data-t="serv.renders"></dt><dd data-t="serv.renders.d"></dd></div>
+          <div><dt data-t="serv.360"></dt><dd data-t="serv.360.d"></dd></div>
+          <div><dt data-t="serv.video"></dt><dd data-t="serv.video.d"></dd></div>
+          <div><dt data-t="serv.web"></dt><dd data-t="serv.web.d"></dd></div>
+          <div><dt data-t="serv.fotos"></dt><dd data-t="serv.fotos.d"></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="contacto">
+    <div class="cabecera">
+      <h2 data-t="contacto.titulo">Contacto</h2>
+      <p data-t="contacto.sub"></p>
+    </div>
+    <div class="dos">
+      <form class="formulario" id="formulario" novalidate>
+        <label><span data-t="form.nombre"></span><input name="nombre" autocomplete="name" required></label>
+        <label><span data-t="form.empresa"></span><input name="empresa" autocomplete="organization"></label>
+        <label><span data-t="form.tipo"></span>
+          <select name="tipo">
+            <option value="" data-t="form.tipo.0"></option>
+            <option value="promotora" data-t="form.tipo.promotora"></option>
+            <option value="constructora" data-t="form.tipo.constructora"></option>
+            <option value="inmobiliaria" data-t="form.tipo.inmobiliaria"></option>
+            <option value="fondo" data-t="form.tipo.fondo"></option>
+            <option value="arquitectura" data-t="form.tipo.arquitectura"></option>
+            <option value="otro" data-t="form.tipo.otro"></option>
+          </select>
+        </label>
+        <label><span data-t="form.mensaje"></span><textarea name="mensaje" rows="5" required data-t-ph="form.mensaje.ph"></textarea></label>
+        <label class="casilla"><input type="checkbox" name="privacidad" required><span data-t="form.privacidad"></span></label>
+        <button class="boton" type="submit" data-t="form.enviar">Enviar</button>
+        <p class="aviso" id="formAviso" role="status"></p>
+      </form>
+      <div class="donde">
+        <h3 data-t="contacto.donde">Dónde estamos</h3>
+        <p data-t="contacto.ciudad">Madrid · España</p>
+        <p class="tenue" data-t="contacto.alcance"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <img src="img/offplan_principal_negro.svg" alt="Off-Plan Studio" width="130" height="31">
+  <span data-t="pie.derechos">© 2026 Off-Plan Studio</span>
+</footer>
+
+<!-- Portfolio interactivo: película de tramos con cruces (skill web-fluida) -->
+<div class="showroom" id="showroom" hidden aria-modal="true" role="dialog" aria-label="Portfolio interactivo">
+  <img class="sr-quieta" id="srQuieta" alt="">
+  <video class="sr-video" id="srA" muted playsinline preload="auto"></video>
+  <video class="sr-video" id="srB" muted playsinline preload="auto"></video>
+  <img class="sr-velo" id="srVelo" alt="">
+  <div class="sr-puntos" id="srPuntos" hidden aria-hidden="true"></div>
+  <div class="sr-plantas" id="srPlantas" hidden></div>
+  <canvas class="sr-360" id="sr360" hidden></canvas>
+  <p class="sr-gira" data-t="sr.gira">Gira el móvil para verlo en grande</p>
+
+  <div class="sr-capa" id="srCapa">
+    <div class="sr-arriba">
+      <img class="sr-logo" src="img/offplan_monograma_negro.svg" alt="" width="34" height="34">
+      <div class="sr-arriba-der">
+        <button class="sr-pildora" id="srSonido" hidden data-t="sr.sonido">Sonido</button>
+        <button class="sr-pildora" id="srSaltar" hidden><span data-t="sr.saltar.largo">Saltar el recorrido</span> ›</button>
+        <button class="sr-pildora" id="srSalir"><span data-t="sr.salir">Salir</span> ✕</button>
+      </div>
+    </div>
+
+    <div class="sr-puertas" id="srPuertas" hidden>
+      <button class="sr-puerta" data-sala="cine" disabled><span><b data-t="sr.cine">Vídeos cinemáticos</b></span></button>
+      <button class="sr-puerta" data-sala="360"><span data-t="sr.360">Tour 360</span></button>
+      <button class="sr-puerta" data-sala="maqueta"><span data-t="sr.maqueta">Showroom digital</span></button>
+    </div>
+
+    <div class="sr-abajo">
+      <!-- planta final: los puntos son una muestra, no botones (Jacobo, 2026-12-09) -->
+      <div class="sr-leyenda" id="srLeyenda" hidden>
+        <strong data-t="ley.titulo">Planta de ejemplo</strong>
+        <span class="ley"><i class="ley-render" aria-hidden="true"></i><span data-t="ley.renders">Renders</span></span>
+        <span class="ley"><i class="ley-360" aria-hidden="true">360</i><span data-t="ley.360">Tours 360</span></span>
+        <p data-t="ley.aviso">Aquí los puntos no se pulsan. En la web de tu promoción, cada uno abre su render o su 360.</p>
+      </div>
+      <p class="sr-nota" id="srNota"></p>
+      <div class="sr-botones" id="srBotones"></div>
+      <div class="sr-tours" id="srTours" hidden></div>
+    </div>
+  </div>
+
+  <div class="sr-galeria" id="srGaleria" hidden>
+    <img id="srFoto" alt="">
+    <button class="sr-flecha izq" id="srAnt" aria-label="Anterior">‹</button>
+    <button class="sr-flecha der" id="srSig" aria-label="Siguiente">›</button>
+    <div class="sr-galeria-pie"><span id="srPie"></span><span id="srCuenta"></span></div>
+  </div>
+</div>
+
+<script type="module" src="js/app.js?v=202612121716"></script>
+</body>
+</html>
