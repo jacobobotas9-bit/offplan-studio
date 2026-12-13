@@ -1,11 +1,11 @@
 // Off-Plan Studio · web y portfolio interactivo (esqueleto, paso 4 del PLAN).
 // La película de tramos sigue la skill web-fluida: imagen quieta debajo, dos <video> que se alternan,
 // arranque cuando el primer fotograma está en pantalla, precarga con fetch → blob y plan B si no arranca.
-import { TEXTOS, GALERIA } from "./textos.js?v=202612122244";
-import { TOURS } from "./tours360.js?v=202612122244";
-import { Panorama, traer } from "./panorama.js?v=202612122244";
-import * as sonido from "./sonido.js?v=202612122244";
-import { PLANTA5 } from "./planta5.js?v=202612122244";
+import { TEXTOS, GALERIA } from "./textos.js?v=202612121810";
+import { TOURS } from "./tours360.js?v=202612121810";
+import { Panorama, traer } from "./panorama.js?v=202612121810";
+import * as sonido from "./sonido.js?v=202612121810";
+import { PLANTA5 } from "./planta5.js?v=202612121810";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -58,7 +58,7 @@ const portadaVideo = $("#portadaVideo");
 const pantallaGrande = () => innerWidth * devicePixelRatio > 2000 && !ahorroDatos();
 // Móvil en vertical (2026-12-12): cada tramo y su imagen de llegada van en vertical (_v) cuando ya están hechos con la casa
 // v10 (VERTICAL_HECHO); los demás, en horizontal, enteros y sin recortar (franjas arriba y abajo), con un aviso de girar el móvil.
-const VERTICAL_HECHO = new Set(["portada", "t1_entrada", "distribuidor", "t4_maqueta", "maqueta", "t3_360", "sala360"]);
+const VERTICAL_HECHO = new Set(["portada", "t1_entrada", "distribuidor"]);
 const oDe = (n) => (orientacion() === "v" && VERTICAL_HECHO.has(n) ? "v" : "h");
 function ponerPortada() {
   const o = oDe("portada");
@@ -124,10 +124,6 @@ function precargarImagen(url) { const i = new Image(); i.src = url; return i.dec
 const listoParaVer = (v) => new Promise((ok) => (v.requestVideoFrameCallback
   ? v.requestVideoFrameCallback(() => ok())
   : v.addEventListener("playing", () => requestAnimationFrame(() => requestAnimationFrame(ok)), { once: true })));
-// primer fotograma ya decodificado (igual a la imagen quieta): se enseña parado y luego arranca. Con requestVideoFrameCallback
-// sobre el vídeo aún oculto, el aviso llegaba tarde y en el móvil se saltaba el primer medio segundo (12-12)
-const primerFotograma = (v) => v.readyState >= 2 ? Promise.resolve()
-  : new Promise((ok) => { v.addEventListener("loadeddata", ok, { once: true }); setTimeout(ok, 800); });
 
 let saltar = null;           // función que corta el tramo en curso
 let cadenaCortada = false;   // «Saltar» en la cadena del edificio corta toda la cadena
@@ -148,8 +144,6 @@ async function tramo(nombre, llegada, siguiente) {
   let cortado = false, terminar;
   const acabado = new Promise((ok) => { terminar = ok; v.addEventListener("ended", () => ok(), { once: true }); });
   saltar = () => { cortado = true; terminar(); };
-  await primerFotograma(v);
-  if (!cortado && v.readyState >= 2 && v.currentTime < 0.05) v.classList.add("visible");
   try {
     await v.play();
   } catch (e) {
@@ -583,4 +577,4 @@ if (new URLSearchParams(location.search).get("sala") === "distribuidor") {
 }
 
 // prueba automática del recorrido (solo en local, con ?autoprueba=<puerto>)
-if (new URLSearchParams(location.search).has("autoprueba")) import("./autoprueba.js?v=202612122244");
+if (new URLSearchParams(location.search).has("autoprueba")) import("./autoprueba.js?v=202612121810");
