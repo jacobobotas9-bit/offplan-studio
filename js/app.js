@@ -1,11 +1,14 @@
 // Off-Plan Studio · web y portfolio interactivo (esqueleto, paso 4 del PLAN).
 // La película de tramos sigue la skill web-fluida: imagen quieta debajo, dos <video> que se alternan,
 // arranque cuando el primer fotograma está en pantalla, precarga con fetch → blob y plan B si no arranca.
-import { TEXTOS, GALERIA } from "./textos.js?v=202612121810";
-import { TOURS } from "./tours360.js?v=202612121810";
-import { Panorama, traer } from "./panorama.js?v=202612121810";
-import * as sonido from "./sonido.js?v=202612121810";
-import { PLANTA5 } from "./planta5.js?v=202612121810";
+import { TEXTOS, GALERIA } from "./textos.js?v=202612201916";
+import { TOURS } from "./tours360.js?v=202612201916";
+import { Panorama, traer } from "./panorama.js?v=202612201916";
+import * as sonido from "./sonido.js?v=202612201916";
+import { PLANTA5 } from "./planta5.js?v=202612201916";
+
+// Un solo clip continuo (Unreal) en vez de t5_edificio + t6_dron + t7_torre; acaba en el encuadre «torre». false = comportamiento anterior.
+const EDIFICIO_CONTINUO = true;
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -58,7 +61,9 @@ const portadaVideo = $("#portadaVideo");
 const pantallaGrande = () => innerWidth * devicePixelRatio > 2000 && !ahorroDatos();
 // Móvil en vertical (2026-12-12): cada tramo y su imagen de llegada van en vertical (_v) cuando ya están hechos con la casa
 // v10 (VERTICAL_HECHO); los demás, en horizontal, enteros y sin recortar (franjas arriba y abajo), con un aviso de girar el móvil.
-const VERTICAL_HECHO = new Set(["portada", "t1_entrada", "distribuidor"]);
+const VERTICAL_HECHO = new Set(["portada", "t1_entrada", "distribuidor", "t4_maqueta", "maqueta", "t3_360", "sala360"]);
+// el clip continuo y la torre existen en vertical (720×1280); sus imágenes e_torre_v también
+if (EDIFICIO_CONTINUO) ["t5_continuo", "torre", "t8_planta", "planta"].forEach((n) => VERTICAL_HECHO.add(n));
 const oDe = (n) => (orientacion() === "v" && VERTICAL_HECHO.has(n) ? "v" : "h");
 function ponerPortada() {
   const o = oDe("portada");
@@ -124,6 +129,10 @@ function precargarImagen(url) { const i = new Image(); i.src = url; return i.dec
 const listoParaVer = (v) => new Promise((ok) => (v.requestVideoFrameCallback
   ? v.requestVideoFrameCallback(() => ok())
   : v.addEventListener("playing", () => requestAnimationFrame(() => requestAnimationFrame(ok)), { once: true })));
+// primer fotograma ya decodificado (igual a la imagen quieta): se enseña parado y luego arranca. Con requestVideoFrameCallback
+// sobre el vídeo aún oculto, el aviso llegaba tarde y en el móvil se saltaba el primer medio segundo (12-12)
+const primerFotograma = (v) => v.readyState >= 2 ? Promise.resolve()
+  : new Promise((ok) => { v.addEventListener("loadeddata", ok, { once: true }); setTimeout(ok, 800); });
 
 let saltar = null;           // función que corta el tramo en curso
 let cadenaCortada = false;   // «Saltar» en la cadena del edificio corta toda la cadena
@@ -144,6 +153,8 @@ async function tramo(nombre, llegada, siguiente) {
   let cortado = false, terminar;
   const acabado = new Promise((ok) => { terminar = ok; v.addEventListener("ended", () => ok(), { once: true }); });
   saltar = () => { cortado = true; terminar(); };
+  await primerFotograma(v);
+  if (!cortado && v.readyState >= 2 && v.currentTime < 0.05) v.classList.add("visible");
   try {
     await v.play();
   } catch (e) {
@@ -239,8 +250,9 @@ function colocarPuertas() {
 addEventListener("resize", () => { if (!srEl.hidden) { colocarPuertas(); colocarPuntos(); colocarPlantas(); } });
 
 // Planta final: la cámara se acerca y salen los puntos, primero los de render y luego los de 360. Son una muestra, no
-// botones. x, y en la imagen y hacia dónde mira (grados; null = 360): salen de scripts/web/portfolio/puntos_planta.py
-const PUNTOS = [[0.2889, 0.554, 1], [0.406, 0.3701, -131], [0.5036, 0.2243, 150], [0.5398, 0.7905, -132], [0.5734, 0.3404, -132], [0.6423, 0.4166, -2], [0.6649, 0.5509, -176], [0.4047, 0.4699, null], [0.4241, 0.6499, null], [0.4828, 0.2571, null], [0.5752, 0.544, null]];
+// botones. x, y en la imagen y hacia dónde mira (grados; null = 360): cámaras reales de piso_p5.blend (camaras.json) con
+// scripts/web/piso_p5/puntos_web.py, en el orden de planta5.js; hoja de comprobación: scripts/web/piso_p5/comprobar_puntos.py
+const PUNTOS = [[0.6717, 0.5457, 161], [0.5623, 0.69, -165], [0.5285, 0.2142, 164], [0.4274, 0.348, -174], [0.5779, 0.3709, -109], [0.2364, 0.5781, 26], [0.3363, 0.4048, 27], [0.4271, 0.6383, null], [0.6041, 0.5728, null], [0.462, 0.2331, null], [0.3951, 0.3484, null]];
 const ACERCA = { h: { x: 952 / 1920, y: 577 / 1080, k: 1.1 }, v: { x: 0.5, y: 0.5, k: 1 } };
 const LENTE = { h: [1, 1], v: [35 / 50 * 16 / 9, 35 / 50 * 9 / 16] }; // en vertical, la misma cámara con 35 mm en vez de 50
 const capaPuntos = $("#srPuntos");
@@ -392,7 +404,8 @@ const SALAS = {
     ponerBotones([["sr.iniciar", () => ver360(0), true], ["sr.volver", volverALaCasa]]);
   },
   async maqueta() {
-    precargar(tramoUrl("t5_edificio"), tramoUrl("t6_dron"), tramoUrl("t7_torre"), tramoUrl("t8_planta"));
+    // con el clip continuo se precarga solo ese en lugar de t5, t6 y t7
+    precargar(...(EDIFICIO_CONTINUO ? [tramoUrl("t5_continuo")] : [tramoUrl("t5_edificio"), tramoUrl("t6_dron"), tramoUrl("t7_torre")]), tramoUrl("t8_planta"));
     await tramo("t4_maqueta", "maqueta");
     if (srEl.hidden) return;
     srEstado.actual = "maqueta"; nitida("maqueta");
@@ -464,7 +477,9 @@ async function verEdificio() {
   cadenaCortada = false;
   srEl.classList.add("oscuro");
   // se para en la torre para elegir planta; «Saltar» lleva hasta ahí
-  const pasos = [["t5_edificio", "edificio"], ["t6_dron", "lejos"], ["t7_torre", "torre"]];
+  // «edificio» y «lejos» solo eran imágenes de llegada de t5 y t6 (sin textos propios); el clip continuo acaba directo en «torre»
+  const pasos = EDIFICIO_CONTINUO ? [["t5_continuo", "torre"]]
+    : [["t5_edificio", "edificio"], ["t6_dron", "lejos"], ["t7_torre", "torre"]];
   for (const [i, [n, e]] of pasos.entries()) {
     if (cadenaCortada) break;
     const entero = await tramo(n, e, pasos[i + 1]?.[0]);
@@ -577,4 +592,4 @@ if (new URLSearchParams(location.search).get("sala") === "distribuidor") {
 }
 
 // prueba automática del recorrido (solo en local, con ?autoprueba=<puerto>)
-if (new URLSearchParams(location.search).has("autoprueba")) import("./autoprueba.js?v=202612121810");
+if (new URLSearchParams(location.search).has("autoprueba")) import("./autoprueba.js?v=202612201916");

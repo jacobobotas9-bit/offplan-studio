@@ -1,5 +1,5 @@
 // Puntos de la planta 5 de la torre (la planta que sale en el despiece). Uno por punto, en el mismo orden que PUNTOS de app.js:
-// primero los 7 de render y luego los 4 de 360 (salen de scripts/web/portfolio/puntos_planta.py).
+// primero los 7 de render y luego los 4 de 360 (cámaras reales de piso_p5.blend con scripts/web/piso_p5/puntos_web.py).
 // Mientras un punto tenga null, es solo una muestra y no se pulsa. Cuando estén los renders y los 360 del piso, se rellena aquí
 // y nada más (app.js no se toca):
 //   render: { img: "media/planta5/salon.webp", es: "Salón", en: "Living room" }       (imagen de 1920 o más de ancho)
