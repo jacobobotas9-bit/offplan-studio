@@ -1,11 +1,11 @@
 // Off-Plan Studio · web y portfolio interactivo (esqueleto, paso 4 del PLAN).
 // La película de tramos sigue la skill web-fluida: imagen quieta debajo, dos <video> que se alternan,
 // arranque cuando el primer fotograma está en pantalla, precarga con fetch → blob y plan B si no arranca.
-import { TEXTOS, GALERIA } from "./textos.js?v=202612201916";
-import { TOURS } from "./tours360.js?v=202612201916";
-import { Panorama, traer } from "./panorama.js?v=202612201916";
-import * as sonido from "./sonido.js?v=202612201916";
-import { PLANTA5 } from "./planta5.js?v=202612201916";
+import { TEXTOS, GALERIA } from "./textos.js?v=202612202214";
+import { TOURS } from "./tours360.js?v=202612202214";
+import { Panorama, traer } from "./panorama.js?v=202612202214";
+import * as sonido from "./sonido.js?v=202612202214";
+import { PLANTA5 } from "./planta5.js?v=202612202214";
 
 // Un solo clip continuo (Unreal) en vez de t5_edificio + t6_dron + t7_torre; acaba en el encuadre «torre». false = comportamiento anterior.
 const EDIFICIO_CONTINUO = true;
@@ -104,7 +104,11 @@ const videos = [$("#srA"), $("#srB")];
 let libre = 0;
 const srEstado = { nota: null, botones: null, desdePagina: false };
 let o = "h";
-const tramoUrl = (n) => `media/${n}_${oDe(n)}.mp4`;
+// Escritorio con ratón (prueba 2026-12-20, Jacobo): tras pulsar el botón, el tramo no se reproduce solo, avanza con la rueda
+// (y retrocede si se sube). Versión con un fotograma clave en cada fotograma (_h_rueda.mp4) para que el salto sea instantáneo.
+const RUEDA_TRAMOS = new Set(["t1_entrada"]);
+const conRueda = (n) => RUEDA_TRAMOS.has(n) && oDe(n) === "h" && matchMedia("(hover: hover) and (pointer: fine)").matches;
+const tramoUrl = (n) => (conRueda(n) ? `media/${n}_h_rueda.mp4` : `media/${n}_${oDe(n)}.mp4`);
 const estadoUrl = (n) => `media/e_${n}_${oDe(n)}.webp`;
 
 videos.forEach((v) => { v.muted = v.defaultMuted = true; v.playsInline = true; v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); });
@@ -155,7 +159,7 @@ async function tramo(nombre, llegada, siguiente) {
   saltar = () => { cortado = true; terminar(); };
   await primerFotograma(v);
   if (!cortado && v.readyState >= 2 && v.currentTime < 0.05) v.classList.add("visible");
-  try {
+  if (conRueda(nombre)) { v.pause(); conLaRueda(v, acabado, () => terminar()); } else try {
     await v.play();
   } catch (e) {
     // ahorro de batería del iPhone u otro bloqueo: imagen quieta y botón (§ 4)
@@ -177,6 +181,33 @@ async function tramo(nombre, llegada, siguiente) {
   requestAnimationFrame(() => v.classList.remove("visible"));
   $("#srSaltar").hidden = true; saltar = null;
   return !cortado;
+}
+// la rueda (o las flechas) mueven una meta y el vídeo la sigue suavizado; al llegar al final, el tramo acaba
+function conLaRueda(v, acabado, acabar) {
+  const pista = $("#srRueda"); pista.hidden = false; pista.classList.remove("ida");
+  const PX = 2600;                                   // píxeles de rueda para el tramo entero (unos 26 golpes de rueda)
+  const dur = () => v.duration || 8;
+  let meta = 0, raf = 0;
+  const mover = (px) => {
+    meta = Math.max(0, Math.min(dur(), meta + px * dur() / PX));
+    if (meta > 0.1) pista.classList.add("ida");
+    if (!raf) raf = requestAnimationFrame(paso);
+  };
+  const paso = () => {
+    raf = 0;
+    const d = meta - v.currentTime;
+    if (Math.abs(d) < 0.02) { if (meta >= dur() - 0.05) { v.currentTime = dur(); acabar(); } return; }
+    if (!v.seeking) v.currentTime += d * 0.16;
+    raf = requestAnimationFrame(paso);
+  };
+  const alRodar = (e) => { e.preventDefault(); mover(e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? 800 : 1)); };
+  const TECLAS = { ArrowDown: 120, PageDown: 600, " ": 600, ArrowUp: -120, PageUp: -600 };
+  const alTeclear = (e) => { if (e.key in TECLAS) { e.preventDefault(); mover(TECLAS[e.key]); } };
+  addEventListener("wheel", alRodar, { passive: false }); addEventListener("keydown", alTeclear);
+  acabado.then(() => {
+    removeEventListener("wheel", alRodar); removeEventListener("keydown", alTeclear);
+    cancelAnimationFrame(raf); pista.hidden = true;
+  });
 }
 async function tramoTrasGesto(v, nombre, finalSrc, fin, acabado, visto) {
   await v.play().catch(() => {});
@@ -592,4 +623,4 @@ if (new URLSearchParams(location.search).get("sala") === "distribuidor") {
 }
 
 // prueba automática del recorrido (solo en local, con ?autoprueba=<puerto>)
-if (new URLSearchParams(location.search).has("autoprueba")) import("./autoprueba.js?v=202612201916");
+if (new URLSearchParams(location.search).has("autoprueba")) import("./autoprueba.js?v=202612202214");
