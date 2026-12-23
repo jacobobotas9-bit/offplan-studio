@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renders y tours 360 para vender sobre plano | Off-Plan Studio</title>
+<meta name="claude:search" content="Web de un estudio de renders y visualización arquitectónica. Se entra en una casa sobre un acantilado y se recorre un showroom digital con un edificio y una urbanización en maqueta, plantas en 3D, fotos y tours 360, cambiando de sala con botones. Fondo claro, vídeo a pantalla completa y galería de trabajos.">
+<meta name="description" content="Estudio de visualización 3D en Madrid: renders, tours 360, vídeos y webs para enseñar y vender una promoción antes de construirla.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Renders y tours 360 para vender sobre plano | Off-Plan Studio">
+<meta property="og:description" content="Enseña tu promoción antes de construirla.">
+<meta property="og:image" content="https://offplanstudio.es/img/og_portada.jpg">
+<meta property="og:url" content="https://offplanstudio.es/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Off-Plan Studio","url":"https://offplanstudio.es/","logo":"https://offplanstudio.es/img/offplan_principal_negro.svg","address":{"@type":"PostalAddress","addressLocality":"Madrid","addressCountry":"ES"}}</script>
+<meta name="theme-color" content="#f2f2ef">
+<meta name="robots" content="noindex">
+<link rel="preload" href="fuentes/Jost-variable.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="media/e_portada_h_hd.webp" as="image" fetchpriority="high" media="(orientation: landscape)">
+<link rel="preload" href="media/e_portada_v_hd.webp" as="image" fetchpriority="high" media="(orientation: portrait)">
+<link rel="icon" href="img/offplan_monograma_negro.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/estilo.css?v=202612231432">
+</head>
+<body>
+
+<header class="barra" id="barra">
+  <a class="barra-logo" href="#portada" aria-label="Off-Plan Studio"><img src="img/offplan_principal_negro.svg" alt="Off-Plan Studio" width="160" height="38"></a>
+  <nav class="barra-nav" id="menu" aria-label="Principal">
+    <button class="enlace" data-abrir-showroom data-t="nav.portfolio">Portfolio</button>
+    <a href="#galeria" data-t="nav.galeria">Galería</a>
+    <a href="#servicios" data-t="nav.servicios">Servicios</a>
+    <a href="#quienes" data-t="nav.quienes">Quiénes somos</a>
+    <a href="#contacto" data-t="nav.contacto">Contacto</a>
+  </nav>
+  <div class="barra-der">
+    <button class="idioma" id="idioma" aria-label="Cambiar idioma">EN</button>
+    <button class="menu-boton" id="menuBoton" aria-expanded="false" aria-controls="menu" data-t="nav.menu">Menú</button>
+  </div>
+</header>
+
+<main>
+  <section class="portada" id="portada">
+    <picture><source srcset="media/e_portada_v_hd.webp" media="(orientation: portrait)"><img class="portada-foto" id="portadaFoto" src="media/e_portada_h_hd.webp" alt="" fetchpriority="high"></picture>
+    <div class="portada-contenido">
+      <img class="portada-logo" src="img/offplan_vertical_negro.svg" alt="Off-Plan Studio" width="200" height="140">
+      <h1 data-t="portada.titulo">Enseña tu promoción antes de construirla.</h1>
+      <p class="portada-sub" data-t="portada.sub">Renders, tours 360 y vídeos para vender sobre plano.</p>
+      <div class="portada-botones">
+        <button class="explora" data-abrir-showroom>
+          <span data-t="portada.explora">Explora nuestro portfolio interactivo</span>
+          <svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        </button>
+        <a class="portada-contacto" href="#contacto" data-t="portada.proyecto">Cuéntanos tu proyecto</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="galeria">
+    <div class="cabecera">
+      <h2 data-t="galeria.titulo">Galería</h2>
+      <p data-t="galeria.sub">Trabajos reales del estudio, en Madrid.</p>
+    </div>
+    <div class="proyectos">
+      <a class="proyecto grande" href="proyecto-fernando-el-santo.html">
+        <span class="marco"><img src="media_trabajos/r/fs_01.webp" alt="" data-t-alt="proy.alt.fs" loading="lazy" decoding="async"></span>
+        <strong>Fernando el Santo</strong><span data-t="proy.fs.d">Reforma integral de una vivienda · Madrid</span><span class="piezas" data-t="proy.fs.p">Renders, tour 360 y vídeo</span>
+      </a>
+      <a class="proyecto" href="trabajos.html#obra-p12">
+        <span class="marco"><img src="img/galeria/p12_salon.webp" alt="" data-t-alt="proy.alt.p12" loading="lazy" decoding="async"></span>
+        <strong>Porfirio 12</strong><span data-t="proy.p12.d">Edificio de 14 viviendas, obra nueva · Madrid</span><span class="piezas" data-t="proy.p12.p">Renders y tour 360</span>
+      </a>
+      <a class="proyecto" href="trabajos.html#obra-m58">
+        <span class="marco"><img src="img/galeria/m58_terraza.webp" alt="" data-t-alt="proy.alt.m58" loading="lazy" decoding="async"></span>
+        <strong>Miosotis 58</strong><span data-t="proy.m58.d">Edificio de viviendas, obra nueva · Madrid</span><span class="piezas" data-t="proy.m58.p">Renders, tour 360, vídeo y web</span>
+      </a>
+    </div>
+    <a class="ver-todos" href="trabajos.html" data-t="galeria.todos">Ver todos los trabajos</a>
+  </section>
+
+  <section class="seccion" id="servicios">
+    <div class="cabecera">
+      <h2 data-t="servicios.titulo">Servicios</h2>
+      <p data-t="servicios.sub">Para que el comprador vea su casa antes de que exista.</p>
+    </div>
+    <!-- tarjetas:inicio (montar_paginas.py) -->
+<div class="servicios">
+  <a href="renders.html"><span class="marco"><img src="media_trabajos/r/fs_03_m.webp" alt="" loading="lazy" decoding="async"></span><strong data-t="serv.renders">Renders</strong><span data-t="servicios.r">Para la valla de la obra, los portales, el dosier y las redes.</span></a>
+  <a href="tour-360.html"><span class="marco"><img src="img/servicios/tour_m.webp" alt="" loading="lazy" decoding="async"></span><strong data-t="serv.360">Tours 360</strong><span data-t="servicios.t">El comprador recorre la casa desde el móvil, con un enlace.</span></a>
+  <a href="video.html"><span class="marco"><img src="img/servicios/video_m.webp" alt="" loading="lazy" decoding="async"></span><strong data-t="serv.video">Vídeos</strong><span data-t="servicios.v">Para la web, las redes y la pantalla de la caseta de ventas.</span></a>
+  <a href="web-interactiva.html"><span class="marco"><img src="media_trabajos/w/m58_02_m.webp" alt="" loading="lazy" decoding="async"></span><strong data-t="serv.web">Webs interactivas</strong><span data-t="servicios.w">Viviendas, planos, renders y 360 en una sola dirección.</span></a>
+</div>
+    <!-- tarjetas:fin -->
+    <p class="nota" data-t="servicios.fotos">¿El edificio ya está terminado? Hacemos el vídeo y la web con las fotos que ya tienes.</p>
+  </section>
+
+  <section class="seccion" id="proceso">
+    <div class="cabecera">
+      <h2 data-t="proceso.titulo">Cómo trabajamos</h2>
+      <p data-t="proceso.sub">Ves y corriges antes de que nada sea definitivo.</p>
+    </div>
+    <ol class="proceso">
+      <li><h3 data-t="proceso.1">Planos</h3><p data-t="proceso.1.d">Revisamos los planos y la memoria de calidades, y te preguntamos lo que no esté claro.</p><p class="recibes"><span data-t="proceso.recibes">Recibes</span><span data-t="proceso.1.r">Una propuesta con las piezas que te hacen falta.</span></p></li>
+      <li><h3 data-t="proceso.2">Maqueta</h3><p data-t="proceso.2.d">Levantamos el edificio en 3D, sin materiales, y buscamos los encuadres.</p><p class="recibes"><span data-t="proceso.recibes">Recibes</span><span data-t="proceso.2.r">La maqueta en gris y los encuadres para elegir.</span></p></li>
+      <li><h3 data-t="proceso.3">Materiales y luz</h3><p data-t="proceso.3.d">Ponemos los acabados del proyecto, los muebles y la luz.</p><p class="recibes"><span data-t="proceso.recibes">Recibes</span><span data-t="proceso.3.r">Las primeras imágenes, para que las corrijas.</span></p></li>
+      <li><h3 data-t="proceso.4">Entrega</h3><p data-t="proceso.4.d">Aplicamos las correcciones y sacamos todo en calidad final.</p><p class="recibes"><span data-t="proceso.recibes">Recibes</span><span data-t="proceso.4.r">Los renders, los 360 y el vídeo, listos para usar.</span></p></li>
+      <li><h3 data-t="proceso.5">Web</h3><p data-t="proceso.5.d">Si la has pedido, lo juntamos todo en la web de la promoción.</p><p class="recibes"><span data-t="proceso.recibes">Recibes</span><span data-t="proceso.5.r">Un enlace para mandar a los compradores.</span></p></li>
+    </ol>
+  </section>
+
+  <section class="seccion" id="quienes">
+    <div class="cabecera"><h2 data-t="quienes.titulo">Quiénes somos</h2></div>
+    <div class="dos">
+      <div class="texto">
+        <p data-t="quienes.texto">Off-Plan Studio es un estudio de visualización arquitectónica en Madrid. Enseñamos una promoción antes de construirla: imágenes, tours 360, vídeos y webs interactivas, hechos en 3D desde los planos y fieles a ellos. Y si ya está construida, hacemos el vídeo y la web con tus fotos.</p>
+        <!-- aquí van la foto, el nombre y el cargo cuando Jacobo los mande -->
+      </div>
+      <div class="tabla">
+        <dl>
+          <div><dt data-t="quienes.d.donde">Dónde</dt><dd data-t="quienes.d.donde.d">Madrid</dd></div>
+          <div><dt data-t="quienes.d.alcance">Trabajamos</dt><dd data-t="quienes.d.alcance.d">En remoto, para toda España y fuera de ella</dd></div>
+          <div><dt data-t="quienes.d.para">Para</dt><dd data-t="quienes.d.para.d">Promotoras, constructoras, inmobiliarias, fondos y reformistas</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="preguntas">
+    <div class="cabecera"><h2 data-t="faq.titulo">Preguntas frecuentes</h2></div>
+    <div class="faq">
+      <details><summary data-t="faq.1">¿Qué necesitáis para empezar?</summary><p data-t="faq.1.d">Los planos, en DWG o en PDF, y la memoria de calidades si la tienes. Si falta algo, lo vemos contigo antes de empezar.</p></details>
+      <details><summary data-t="faq.2">¿Se parecerá a lo que se va a construir?</summary><p data-t="faq.2.d">Sí: todo se modela desde los planos, con sus medidas y los acabados de la memoria. Lo que el proyecto no define, como los muebles, lo proponemos y tú lo apruebas. Si la obra cambia después, las imágenes hay que actualizarlas.</p></details>
+      <details><summary data-t="faq.3">¿Y si el proyecto cambia a mitad?</summary><p data-t="faq.3.d">Trabajamos sobre un modelo 3D: se cambia el modelo y se vuelven a sacar las imágenes afectadas. Cuanto antes lo sepamos, menos hay que rehacer.</p></details>
+      <details><summary data-t="faq.4">¿De qué depende el presupuesto?</summary><p data-t="faq.4.d">De cuántas imágenes y viviendas distintas hay que hacer, del tamaño del edificio, de si hay que construir también el entorno y de las piezas que elijas: renders, tour 360, vídeo o web.</p></details>
+    </div>
+  </section>
+
+  <section class="seccion" id="contacto">
+    <div class="cabecera">
+      <h2 data-t="contacto.titulo">Contacto</h2>
+      <p data-t="contacto.sub">Cuéntanos tu proyecto y te respondemos.</p>
+    </div>
+    <div class="dos">
+      <form class="formulario" id="formulario" novalidate>
+        <label><span data-t="form.nombre">Nombre</span><input name="nombre" autocomplete="name" required></label>
+        <label><span data-t="form.correo">Correo</span><input name="correo" type="email" autocomplete="email" inputmode="email" required></label>
+        <label><span><span data-t="form.empresa">Empresa</span> <span data-t="form.opcional">(opcional)</span></span><input name="empresa" autocomplete="organization"></label>
+        <label><span data-t="form.tipo">Somos</span>
+          <select name="tipo">
+            <option value="" data-t="form.tipo.0">Elige una opción</option>
+            <option value="promotora" data-t="form.tipo.promotora">Promotora</option>
+            <option value="constructora" data-t="form.tipo.constructora">Constructora</option>
+            <option value="inmobiliaria" data-t="form.tipo.inmobiliaria">Inmobiliaria</option>
+            <option value="fondo" data-t="form.tipo.fondo">Fondo de inversión</option>
+            <option value="arquitectura" data-t="form.tipo.arquitectura">Estudio de arquitectura o interiorismo</option>
+            <option value="otro" data-t="form.tipo.otro">Otro</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend data-t="form.necesitas">Qué necesitas</legend>
+          <div class="opciones">
+            <label><input type="checkbox" name="necesita" value="renders"><span data-t="form.n.renders">Renders</span></label>
+            <label><input type="checkbox" name="necesita" value="tour"><span data-t="form.n.tour">Tour 360</span></label>
+            <label><input type="checkbox" name="necesita" value="video"><span data-t="form.n.video">Vídeo</span></label>
+            <label><input type="checkbox" name="necesita" value="web"><span data-t="form.n.web">Web</span></label>
+            <label><input type="checkbox" name="necesita" value="nose"><span data-t="form.n.nose">Aún no lo sé</span></label>
+          </div>
+        </fieldset>
+        <label><span data-t="form.mensaje">Tu proyecto</span><textarea name="mensaje" rows="5" required data-t-ph="form.mensaje.ph"></textarea></label>
+        <label><span><span data-t="form.planos">Planos o referencias, si los tienes a mano</span> <span data-t="form.opcional">(opcional)</span></span><input name="planos" type="file" multiple accept=".pdf,.dwg,.dxf,.zip,.jpg,.jpeg,.png"></label>
+        <label class="casilla"><input type="checkbox" name="privacidad" required><span><span data-t="form.acepto">He leído la</span> <a href="privacidad.html" data-t="form.politica">política de privacidad</a>. <span data-t="form.capa">Usaremos estos datos solo para responderte.</span></span></label>
+        <button class="boton" type="submit" data-t="form.enviar">Enviar</button>
+        <p class="aviso" id="formAviso" role="status"></p>
+      </form>
+      <div class="donde">
+        <h3 data-t="contacto.donde">Dónde estamos</h3>
+        <p data-t="contacto.ciudad">Madrid · España</p>
+        <p class="tenue" data-t="contacto.alcance">Trabajamos en remoto para toda España y fuera de ella.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <img src="img/offplan_principal_negro.svg" alt="Off-Plan Studio" width="130" height="31">
+  <nav class="pie-nav" aria-label="Legal"><a href="trabajos.html" data-t="pie.trabajos">Trabajos</a><a href="aviso-legal.html" data-t="pie.aviso">Aviso legal</a><a href="privacidad.html" data-t="pie.privacidad">Privacidad</a></nav>
+  <span data-t="pie.derechos">© 2026 Off-Plan Studio</span>
+</footer>
+
+<!-- Portfolio interactivo: película de tramos con cruces (skill web-fluida) -->
+<div class="showroom" id="showroom" hidden aria-modal="true" role="dialog" aria-label="Portfolio interactivo">
+  <img class="sr-quieta" id="srQuieta" alt="">
+  <video class="sr-video" id="srA" muted playsinline preload="auto"></video>
+  <video class="sr-video" id="srB" muted playsinline preload="auto"></video>
+  <img class="sr-velo" id="srVelo" alt="">
+  <div class="sr-puntos" id="srPuntos" hidden aria-hidden="true"></div>
+  <div class="sr-plantas" id="srPlantas" hidden></div>
+  <div class="sr-casas" id="srCasas" hidden></div>
+  <div class="sr-villa" id="srVilla" hidden>
+    <strong id="srVillaNombre" aria-live="polite"></strong>
+    <div class="villa-letras" id="srLetras"></div>
+    <div class="villa-plantas"><div class="villa-caja">
+      <figure class="villa-pb">
+        <div class="villa-plano"><div class="villa-giro"><img src="media/villa_pb_0.webp" alt="" loading="lazy"><img src="media/villa_pb_180.webp" alt="" loading="lazy"></div><div id="srPuntos_pb"></div></div>
+        <figcaption data-t="sr.plantabaja">Planta baja</figcaption>
+      </figure>
+      <figure class="villa-pa">
+        <div class="villa-plano"><div class="villa-giro"><img src="media/villa_pa_0.webp" alt="" loading="lazy"><img src="media/villa_pa_180.webp" alt="" loading="lazy"></div><div id="srPuntos_pa"></div></div>
+        <figcaption data-t="sr.plantaalta">Planta alta</figcaption>
+      </figure>
+    </div></div>
+    <p class="villa-leyenda"><span class="ley"><i class="ley-render" aria-hidden="true"></i><span data-t="ley.renders">Renders</span></span> <span class="ley"><i class="ley-360" aria-hidden="true">360</i><span data-t="ley.360">Tours 360</span></span></p>
+  </div>
+  <canvas class="sr-360" id="sr360" hidden></canvas>
+  <video class="sr-cine" id="srCine" playsinline controls preload="none" hidden></video>
+  <p class="sr-gira" data-t="sr.gira">Gira el móvil para verlo en grande</p>
+
+  <div class="sr-capa" id="srCapa">
+    <div class="sr-arriba">
+      <img class="sr-logo" src="img/offplan_monograma_negro.svg" alt="" width="34" height="34">
+      <div class="sr-arriba-der">
+        <button class="sr-pildora" id="srSonido" hidden data-t="sr.sonido">Sonido</button>
+        <button class="sr-pildora" id="srSaltar" hidden><span data-t="sr.saltar.largo">Saltar el recorrido</span> ›</button>
+        <button class="sr-pildora" id="srSalir"><span data-t="sr.salir">Salir</span> ✕</button>
+      </div>
+    </div>
+
+    <div class="sr-rueda" id="srRueda" hidden><span class="sr-raton" aria-hidden="true"></span><span data-t="sr.rueda">Baja con la rueda del ratón</span></div>
+
+    <div class="sr-puertas" id="srPuertas" hidden>
+      <button class="sr-puerta" data-sala="cine"><span data-t="sr.cine">Vídeos cinemáticos</span></button>
+      <button class="sr-puerta" data-sala="360"><span data-t="sr.360">Tour 360</span></button>
+      <button class="sr-puerta" data-sala="maqueta"><span data-t="sr.maqueta">Showroom digital</span></button>
+    </div>
+
+    <div class="sr-abajo">
+      <!-- planta final: los puntos son una muestra, no botones (Jacobo, 2026-12-09) -->
+      <div class="sr-leyenda" id="srLeyenda" hidden>
+        <strong data-t="ley.titulo">Planta de ejemplo</strong>
+        <span class="ley"><i class="ley-render" aria-hidden="true"></i><span data-t="ley.renders">Renders</span></span>
+        <span class="ley"><i class="ley-360" aria-hidden="true">360</i><span data-t="ley.360">Tours 360</span></span>
+        <p data-t="ley.aviso">Aquí los puntos no se pulsan. En la web de tu promoción, cada uno abre su render o su 360.</p>
+      </div>
+      <p class="sr-nota" id="srNota"></p>
+      <div class="sr-botones" id="srBotones"></div>
+      <div class="sr-tours" id="srTours" hidden></div>
+      <div class="sr-tours" id="srCines" hidden></div>
+    </div>
+  </div>
+
+  <div class="sr-galeria" id="srGaleria" hidden>
+    <img id="srFoto" alt="">
+    <button class="sr-flecha izq" id="srAnt" aria-label="Anterior">‹</button>
+    <button class="sr-flecha der" id="srSig" aria-label="Siguiente">›</button>
+    <div class="sr-galeria-pie"><span id="srPie"></span><span id="srCuenta"></span></div>
+  </div>
+</div>
+
+<script type="module" src="js/app.js?v=202612231432"></script>
+</body>
+</html>
