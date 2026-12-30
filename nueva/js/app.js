@@ -1,14 +1,15 @@
 // Off-Plan Studio · web y portfolio interactivo (esqueleto, paso 4 del PLAN).
 // La película de tramos sigue la skill web-fluida: imagen quieta debajo, dos <video> que se alternan,
 // arranque cuando el primer fotograma está en pantalla, precarga con fetch → blob y plan B si no arranca.
-import { TEXTOS, GALERIA } from "./textos.js?v=202612231432";
-import "./textos_paginas.js?v=202612231432";
-import { TOURS } from "./tours360.js?v=202612231432";
-import { Panorama, traer } from "./panorama.js?v=202612231432";
-import * as sonido from "./sonido.js?v=202612231432";
-import { PLANTA5 } from "./planta5.js?v=202612231432";
-import { CASAS, PUNTOS_VILLA, ESTANCIAS } from "./villa.js?v=202612231432";
-import { CINE } from "./cine.js?v=202612231432";
+import { TEXTOS, GALERIA } from "./textos.js?v=202612301854";
+import "./textos_paginas.js?v=202612301854";
+import { TOURS } from "./tours360.js?v=202612301854";
+import { Panorama, traer } from "./panorama.js?v=202612301854";
+import * as sonido from "./sonido.js?v=202612301854";
+import { PLANTA5 } from "./planta5.js?v=202612301854";
+import { CASAS, PUNTOS_VILLA, ESTANCIAS } from "./villa.js?v=202612301854";
+import { CINE } from "./cine.js?v=202612301854";
+import { montarMenu } from "./menu.js?v=202612301854";
 
 // Un solo clip continuo (Unreal) en vez de t5_edificio + t6_dron + t7_torre; acaba en el encuadre «torre». false = comportamiento anterior.
 const EDIFICIO_CONTINUO = true;
@@ -36,6 +37,7 @@ function aplicarIdioma(l) {
   $$("[data-t]").forEach((el) => { el.textContent = t(el.dataset.t); });
   $$("[data-t-ph]").forEach((el) => { el.placeholder = t(el.dataset.tPh); });
   $$("[data-t-alt]").forEach((el) => { el.alt = t(el.dataset.tAlt); });
+  $$("[data-t-aria]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.tAria)); });
   $("#idioma").textContent = l === "es" ? "EN" : "ES";
   $("#idioma").setAttribute("aria-label", l === "es" ? "Switch to English" : "Cambiar a español");
   if (srEstado.nota) $("#srNota").textContent = t(srEstado.nota);
@@ -52,14 +54,7 @@ $("#idioma").addEventListener("click", () => aplicarIdioma(idioma === "es" ? "en
 const barra = $("#barra");
 const alScroll = () => barra.classList.toggle("solida", scrollY > 24);
 addEventListener("scroll", alScroll, { passive: true }); alScroll();
-$("#menuBoton").addEventListener("click", () => {
-  const abierto = barra.classList.toggle("abierta");
-  $("#menuBoton").setAttribute("aria-expanded", String(abierto));
-  $("#menuBoton").textContent = t(abierto ? "nav.cerrar" : "nav.menu");
-});
-$$("#menu a, #menu button").forEach((a) => a.addEventListener("click", () => {
-  barra.classList.remove("abierta"); $("#menuBoton").setAttribute("aria-expanded", "false"); $("#menuBoton").textContent = t("nav.menu");
-}));
+montarMenu(t);
 
 // ---------------- portada ----------------
 const pantallaGrande = () => innerWidth * devicePixelRatio > 2000 && !ahorroDatos();
@@ -79,19 +74,22 @@ matchMedia("(orientation: portrait)").addEventListener("change", () => { if (!sr
 
 const pequena = () => innerWidth < 900;
 // ---------------- formulario (sin conectar a ningún correo) ----------------
+const OBLIGATORIOS = ["nombre", "correo", "mensaje", "privacidad"];
+const falta = (c) => !c.checkValidity() || (c.type !== "checkbox" && !c.value.trim());
+const marcar = (c, mal) => { if (mal) c.setAttribute("aria-invalid", "true"); else c.removeAttribute("aria-invalid"); $(`#falta-${c.name}`).hidden = !mal; };
+for (const n of OBLIGATORIOS) {
+  const c = $("#formulario")[n], p = document.createElement("p");
+  p.className = "falta"; p.id = `falta-${n}`; p.hidden = true; p.dataset.t = `form.f.${n}`; p.textContent = t(p.dataset.t);
+  c.closest("label").after(p); c.setAttribute("aria-describedby", p.id);
+  c.addEventListener(c.type === "checkbox" ? "change" : "input", () => { if (c.hasAttribute("aria-invalid") && !falta(c)) marcar(c, false); });
+}
 $("#formulario").addEventListener("submit", (e) => {
   e.preventDefault();
   const f = e.currentTarget, aviso = $("#formAviso");
-  // aún sin conectar: comprueba los campos, señala los que faltan y no envía nada
-  const mal = [f.nombre, f.correo, f.mensaje, f.privacidad].filter((c) => {
-    const falta = !c.checkValidity() || (c.type !== "checkbox" && !c.value.trim());
-    if (falta) c.setAttribute("aria-invalid", "true"); else c.removeAttribute("aria-invalid");
-    return falta;
-  });
-  const ok = !mal.length;
-  aviso.textContent = t(ok ? "form.gracias" : "form.falta");
-  mal[0]?.focus();
-  if (ok) f.reset();
+  // aún sin conectar: comprueba los campos, señala los que faltan, no envía nada y no borra lo escrito
+  const mal = OBLIGATORIOS.map((n) => f[n]).filter((c) => { const m = falta(c); marcar(c, m); return m; });
+  aviso.textContent = t(mal.length ? "form.falta" : "form.gracias");
+  if (mal.length) mal[0].focus(); else aviso.scrollIntoView({ block: "nearest" });
 });
 
 // ================= SHOWROOM =================
@@ -102,7 +100,7 @@ const srEstado = { nota: null, botones: null, desdePagina: false };
 let o = "h";
 // Escritorio con ratón (prueba 2026-12-20, Jacobo): tras pulsar el botón, el tramo no se reproduce solo, avanza con la rueda
 // (y retrocede si se sube). Versión con un fotograma clave en cada fotograma (_h_rueda.mp4) para que el salto sea instantáneo.
-const RUEDA_TRAMOS = new Set(["t1_entrada"]);
+const RUEDA_TRAMOS = new Set(["t1_entrada", "t5_continuo", "t9_urbanizacion"]);   // los largos (Jacobo, 2026-12-30); los cortos van solos
 const conRueda = (n) => RUEDA_TRAMOS.has(n) && oDe(n) === "h" && matchMedia("(hover: hover) and (pointer: fine)").matches;
 const tramoUrl = (n) => (conRueda(n) ? `media/${n}_h_rueda.mp4` : `media/${n}_${oDe(n)}.mp4`);
 const estadoUrl = (n) => `media/e_${n}_${oDe(n)}.webp`;
@@ -183,14 +181,25 @@ async function tramo(nombre, llegada, siguiente) {
   $("#srSaltar").hidden = true; saltar = null;
   return !cortado;
 }
+// en la ventana, la rueda que sobra al acabar un tramo no debe arrastrar la página; tras una pausa, la página vuelve a bajar
+let ultimaRueda = -1e4;
+srEl.addEventListener("wheel", (e) => {
+  if (performance.now() - ultimaRueda < 350) { ultimaRueda = performance.now(); e.preventDefault(); }
+}, { passive: false });
 // la rueda (o las flechas) mueven una meta y el vídeo la sigue suavizado; al llegar al final, el tramo acaba
 function conLaRueda(v, acabado, acabar) {
-  const pista = $("#srRueda"); pista.hidden = false; pista.classList.remove("ida");
-  const PX = 2600;                                   // píxeles de rueda para el tramo entero (unos 26 golpes de rueda)
+  const pista = $("#srRueda"), avance = $("#srAvance"); pista.hidden = avance.hidden = false; pista.classList.remove("ida"); avance.style.transform = "scaleX(0)";
   const dur = () => v.duration || 8;
+  const PX = () => Math.max(2600, dur() * 190);      // píxeles de rueda para el tramo entero: unos 26 golpes la entrada, 63 la urbanización
   let meta = 0, raf = 0;
+  // si el clip aún está bajando, la rueda no pasa de lo que ya ha llegado (saltar más allá lo dejaba congelado)
+  const hasta = () => {
+    if (v.src.startsWith("blob:")) return dur();
+    for (let i = 0; i < v.buffered.length; i++) if (v.buffered.start(i) <= v.currentTime + 0.05 && v.buffered.end(i) >= v.currentTime) return v.buffered.end(i) > dur() - 0.1 ? dur() : v.buffered.end(i) - 0.1;
+    return v.currentTime;
+  };
   const mover = (px) => {
-    meta = Math.max(0, Math.min(dur(), meta + px * dur() / PX));
+    meta = Math.max(0, v.currentTime - 3, Math.min(hasta(), v.currentTime + 3, meta + px * dur() / PX()));   // nunca más de 3 s por delante
     if (meta > 0.1) pista.classList.add("ida");
     if (!raf) raf = requestAnimationFrame(paso);
   };
@@ -198,16 +207,16 @@ function conLaRueda(v, acabado, acabar) {
     raf = 0;
     const d = meta - v.currentTime;
     if (Math.abs(d) < 0.02) { if (meta >= dur() - 0.05) { v.currentTime = dur(); acabar(); } return; }
-    if (!v.seeking) v.currentTime += d * 0.16;
+    if (!v.seeking) { v.currentTime += Math.sign(d) * Math.min(Math.abs(d) * 0.16, 0.1); avance.style.transform = `scaleX(${v.currentTime / dur()})`; }   // con tope: girando rápido no da saltos
     raf = requestAnimationFrame(paso);
   };
-  const alRodar = (e) => { e.preventDefault(); mover(e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? 800 : 1)); };
+  const alRodar = (e) => { e.preventDefault(); ultimaRueda = performance.now(); mover(e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? 800 : 1)); };
   const TECLAS = { ArrowDown: 120, PageDown: 600, " ": 600, ArrowUp: -120, PageUp: -600 };
-  const alTeclear = (e) => { if (e.key in TECLAS) { e.preventDefault(); mover(TECLAS[e.key]); } };
-  addEventListener("wheel", alRodar, { passive: false }); addEventListener("keydown", alTeclear);
+  const alTeclear = (e) => { if (e.key in TECLAS && !(e.key === " " && e.target.closest?.("button"))) { e.preventDefault(); mover(TECLAS[e.key]); } };
+  srEl.addEventListener("wheel", alRodar, { passive: false }); addEventListener("keydown", alTeclear);
   acabado.then(() => {
-    removeEventListener("wheel", alRodar); removeEventListener("keydown", alTeclear);
-    cancelAnimationFrame(raf); pista.hidden = true;
+    srEl.removeEventListener("wheel", alRodar); removeEventListener("keydown", alTeclear);
+    cancelAnimationFrame(raf); pista.hidden = avance.hidden = true;
   });
 }
 async function tramoTrasGesto(v, nombre, finalSrc, fin, acabado, visto) {
@@ -233,8 +242,44 @@ async function fundirA(src) {
 const nitidaUrl = (n) => `media/e_${n}_${oDe(n)}_${oDe(n) === "h" && pantallaGrande() ? "4k" : "hd"}.webp`;   // en vertical, «hd» ya tiene 2560 de alto
 const nitida = (n) => { if (!ahorroDatos()) fundirA(nitidaUrl(n)); };
 
+// «Atrás» del navegador y Esc dan un paso atrás dentro del portfolio en vez de sacar de la web. La pila guarda el nivel de cada
+// entrada; Chrome se salta las entradas creadas sin un gesto, así que nunca se crean al volver.
+const NIVEL = { portada: 1, distribuidor: 1, galeria: 2, cine: 2, sala360: 2, sala: 2, maqueta: 3, urbmaqueta: 3, torre: 3, planta: 3, urbplano: 3, vivienda: 4, punto: 5 };
+let pila = [], propio = 0, pendiente = 0, destino = null;
+function retroceder(k) { propio = setTimeout(alVolver, 600); history.go(-k); }
+function alVolver() {
+  clearTimeout(propio); propio = 0;
+  const n = pendiente, d = destino; pendiente = 0; destino = null;
+  if (n && !srEl.hidden) { anotar(n); return; }
+  // el navegador recoloca la página después de «popstate»: la sección se busca cuando ya ha terminado
+  if (srEl.hidden) setTimeout(() => { if (d) location.hash = d; }, 60), setTimeout(() => { if (srEl.hidden) history.scrollRestoration = "auto"; }, 600);
+}
+function anotar(n) {
+  if (!n) return;
+  if (propio) { pendiente = n; return; }
+  if (!pila.length) { history.scrollRestoration = "manual"; history.replaceState({ sr: 0 }, ""); pila.push(n); history.pushState({ sr: 1 }, ""); return; }
+  if (n > pila.at(-1)) { pila.push(n); history.pushState({ sr: pila.length }, ""); return; }
+  let k = 0; while (pila.length - k > 1 && pila.at(-2 - k) >= n) k++;
+  pila.length -= k; pila[pila.length - 1] = n;
+  if (k) retroceder(k);
+}
+function pasoAtras() {
+  const b = srEstado.botones?.find(([clave]) => clave.startsWith("sr.volver"));
+  if (!b) return false;
+  b[1](); return true;
+}
+addEventListener("popstate", (e) => {
+  if (propio) { alVolver(); return; }
+  const i = e.state?.sr;
+  if (i === undefined || srEl.hidden || i >= pila.length) return;
+  pila.length = i;
+  if (!i || !pasoAtras()) salirShowroom();
+});
+const aContacto = () => salirShowroom("#contacto");
+
 function ponerBotones(lista) {
   srEstado.botones = lista;
+  if (lista.length && !srEl.hidden) anotar(NIVEL[srEstado.actual]);
   const caja = $("#srBotones"); caja.textContent = "";
   for (const [clave, accion, principal] of lista) {
     const b = document.createElement("button"); b.textContent = t(clave);
@@ -279,7 +324,11 @@ function colocarPuertas() {
     s.style.opacity = dentro ? "" : "0"; b.style.pointerEvents = dentro ? "" : "none";
   });
 }
-addEventListener("resize", () => { if (!srEl.hidden) { colocarPuertas(); colocarPuntos(); colocarPlantas(); colocarCasas(); } });
+new ResizeObserver(() => {
+  if (srEl.hidden) return;
+  if (!cabeVentana()) ponerTamano(true);
+  colocarPuertas(); colocarPuntos(); colocarPlantas(); colocarCasas();
+}).observe(srEl);
 
 // Planta final: la cámara se acerca y salen los puntos, primero los de render y luego los de 360. Son una muestra, no
 // botones. x, y en la imagen y hacia dónde mira (grados; null = 360): cámaras reales de piso_p5.blend (camaras.json) con
@@ -292,16 +341,19 @@ const capaPuntos = $("#srPuntos");
 const puntoActivo = (i) => !!(PLANTA5[i]?.img || PLANTA5[i]?.pano);
 const hayPuntosActivos = PUNTOS.some((_, i) => puntoActivo(i));
 PUNTOS.forEach(([, , g], i) => {
+  if (hayPuntosActivos && !puntoActivo(i)) return;   // sin render ni 360 todavía: no se enseña un punto que no hace nada
   const p = document.createElement(puntoActivo(i) ? "button" : "i");
-  p.className = g === null ? "punto punto-360" : "punto"; p.style.setProperty("--i", i);
+  p.dataset.n = i; p.className = g === null ? "punto punto-360" : "punto"; p.style.setProperty("--i", i);
   if (g === null) p.textContent = "360"; else p.style.setProperty("--g", `${g}deg`);
   if (puntoActivo(i)) { p.classList.add("activo"); p.addEventListener("click", () => abrirPunto(i)); }
   capaPuntos.appendChild(p);
 });
 if (hayPuntosActivos) { capaPuntos.removeAttribute("aria-hidden"); $("#srLeyenda [data-t='ley.aviso']").dataset.t = "ley.pulsa"; }
+$("#srLeyenda [data-t='ley.360']").parentElement.hidden = hayPuntosActivos && !PLANTA5.some((d) => d?.pano);
 function colocarPuntos() {
   const { W, H, iw, ih } = medidasPlano(), [kx, ky] = LENTE[o], A = ACERCA[o];
-  [...capaPuntos.children].forEach((p, i) => {
+  [...capaPuntos.children].forEach((p) => {
+    const i = +p.dataset.n;
     p.style.left = `${W / 2 + (PUNTOS[i][0] - 0.5) * kx * iw}px`; p.style.top = `${H / 2 + (PUNTOS[i][1] - 0.5) * ky * ih}px`;
   });
   srEl.style.setProperty("--acerca", `translate(${(0.5 - A.x) * iw * A.k}px, ${(0.5 - A.y) * ih * A.k}px) scale(${A.k})`);
@@ -388,11 +440,34 @@ function orientarShowroom() {
   if (e && e !== "galeria" && e !== "punto") quieta.src = estadoUrl(e === "cine" ? "distribuidor" : e === "vivienda" ? "urbplano" : e);   // el cine va sobre la casa apagada
 }
 
+// el portfolio va en la ventana de la portada; ocupa toda la pantalla en el móvil, con «Ampliar» y en la galería de fotos
+const cabeVentana = () => matchMedia("(min-width: 900px) and (min-height: 600px) and (orientation: landscape)").matches;
+// con el portfolio abierto, lo que queda detrás no recibe el foco: en ventana, solo la portada que tapa; ampliado, toda la página
+let inertes = [];
+function aislar() {
+  inertes.forEach((e) => { e.inert = false; }); inertes = [];
+  if (srEl.hidden) return;
+  for (let e = srEl; e !== document.body; e = e.parentElement) {
+    for (const h of e.parentElement.children) if (h !== e && h.tagName !== "SCRIPT" && !h.inert) { h.inert = true; inertes.push(h); }
+    if (!srEl.classList.contains("completa")) break;
+  }
+}
+function ponerTamano(completa) {
+  srEl.classList.toggle("completa", completa); document.body.classList.toggle("en-showroom", completa);
+  const b = $("#srGrande"); b.hidden = !cabeVentana() || srEstado.desdePagina;
+  b.dataset.t = completa ? "sr.reducir" : "sr.ampliar"; b.textContent = t(b.dataset.t);
+  aislar();
+}
+function mostrarShowroom(completa = false) {
+  srEl.hidden = false; ponerTamano(completa || !cabeVentana());
+  srEl.tabIndex = -1; srEl.focus({ preventScroll: true });
+  if (!srEl.classList.contains("completa")) $("#ventana").scrollIntoView({ block: "center", behavior: movimientoReducido.matches ? "instant" : "smooth" });
+}
+$("#srGrande").addEventListener("click", () => ponerTamano(!srEl.classList.contains("completa")));
 async function abrirShowroom({ galeria } = {}) {
   srEstado.actual = galeria === undefined ? null : "galeria"; orientarShowroom();   // la galería sigue en horizontal
-  srEl.hidden = false; document.body.classList.add("en-showroom");
-  limpiarSala();
   srEstado.desdePagina = galeria !== undefined;
+  mostrarShowroom(srEstado.desdePagina); limpiarSala(); anotar(1);
   if (srEstado.desdePagina) { quieta.removeAttribute("src"); abrirGaleria(galeria); return; }
   srEstado.actual = "portada";
   quieta.src = estadoUrl("portada");
@@ -401,15 +476,20 @@ async function abrirShowroom({ galeria } = {}) {
   if (!srEl.hidden) { distribuidor(); nitida("distribuidor"); }
 }
 
-function salirShowroom() {
+function salirShowroom(dest) {
   saltar?.(); cadenaCortada = true;
   videos.forEach((v) => { v.pause(); v.classList.remove("visible"); });
   srEl.hidden = true; document.body.classList.remove("en-showroom");
   limpiarSala(); $("#srSaltar").hidden = true;
+  aislar(); if (!dest) $(".explora")?.focus({ preventScroll: true });
+  // deja el historial como estaba al entrar, para que «Atrás» no pase por el portfolio ya cerrado
+  const k = !propio && pila.length && history.state?.sr === pila.length ? pila.length : 0; pila = []; pendiente = 0;
+  if (k) { destino = dest ?? null; retroceder(k); } else if (propio) destino = dest ?? null;
+  else { history.scrollRestoration = "auto"; if (dest) location.hash = dest; }
 }
 
 function distribuidor() {
-  srEstado.actual = "distribuidor"; modo("distribuidor");
+  srEstado.actual = "distribuidor"; modo("distribuidor"); anotar(1);
   limpiarSala();
   $("#srPuertas").hidden = false;
   colocarPuertas();
@@ -579,12 +659,13 @@ async function verEdificio() {
   if (srEl.hidden) return;
   mostrarPlanta();
 }
+const botonesPlanta = () => [["sr.volversala", volverALaSala], ["sr.volver", volverALaCasa], ["portada.contacto", aContacto, true]];
 function mostrarPlanta() {
   modo("planta"); quieta.src = estadoUrl("planta");
   srEstado.actual = "planta"; srEl.classList.add("oscuro");
   nota(null); $("#srLeyenda").hidden = false;
   colocarPuntos(); capaPuntos.hidden = false; capaPuntos.offsetWidth; srEl.classList.add("en-planta"); nitida("planta");
-  ponerBotones([["sr.volver", volverALaCasa], ["portada.contacto", () => { salirShowroom(); location.hash = "#contacto"; }, true]]);
+  ponerBotones(botonesPlanta());
 }
 
 // ----- segunda maqueta: urbanización → vuelo que acaba en el plano desde arriba. Se llega con t12_urb (guion_urbanizacion.py, clic 1) -----
@@ -604,14 +685,26 @@ async function verUrbanizacion() {   // el vuelo acaba arriba: el último fotogr
 const capaCasas = $("#srCasas"), fichaVilla = $("#srVilla");
 for (const [letra] of CASAS) for (const [caja, n] of [[capaCasas, "casa"], [$("#srLetras"), "letra"]]) {
   const b = document.createElement("button"); b.className = n; b.dataset.casa = letra;
-  b.addEventListener("click", () => abrirVivienda(letra)); caja.appendChild(b);
+  b.addEventListener("click", () => { if (n === "casa") fichaVilla.dataset.planta = "pb"; abrirVivienda(letra); }); caja.appendChild(b);
 }
 function rotularCasas() {
   for (const b of $$("[data-casa]")) {
     b.setAttribute("aria-label", `${t("sr.vivienda")} ${b.dataset.casa}`);
     b.innerHTML = b.className === "casa" ? `<span>${t("sr.vivienda")}</span> ${b.dataset.casa}` : b.dataset.casa;
   }
-  if (!fichaVilla.hidden) $("#srVillaNombre").textContent = `${t("sr.vivienda")} ${fichaVilla.dataset.letra}`;
+  if (!fichaVilla.hidden) { $("#srVillaNombre").textContent = `${t("sr.vivienda")} ${fichaVilla.dataset.letra}`; ponerPlanta(fichaVilla.dataset.planta); }
+}
+// una planta cada vez, en grande; la flecha (o ← → y el dedo) pasa a la otra (Jacobo, 2026-12-30)
+function ponerPlanta(p) {
+  const nombre = (q) => t(q === "pb" ? "sr.plantabaja" : "sr.plantaalta"), otra = p === "pb" ? "pa" : "pb";
+  fichaVilla.dataset.planta = p; $("#srPlantaNombre").textContent = nombre(p);
+  $("#srOtraPlanta span").textContent = nombre(otra);
+  for (const q of ["pb", "pa"]) $(`.villa-${q}`).inert = q !== p;
+}
+$("#srOtraPlanta").addEventListener("click", () => ponerPlanta(fichaVilla.dataset.planta === "pb" ? "pa" : "pb"));
+{ let x0 = null;
+  fichaVilla.addEventListener("pointerdown", (e) => { x0 = e.clientX; });
+  fichaVilla.addEventListener("pointerup", (e) => { const d = x0 === null ? 0 : e.clientX - x0; x0 = null; if (Math.abs(d) > 50) ponerPlanta(d < 0 ? "pa" : "pb"); });
 }
 function colocarCasas() {
   const { W, H, iw, ih } = medidasPlano();
@@ -636,7 +729,7 @@ function abrirVivienda(letra) {
   capaCasas.hidden = true; fichaVilla.hidden = false; rotularCasas();
   if (abierta) return;
   srEstado.actual = "vivienda"; srEl.classList.remove("oscuro"); nota(null);
-  ponerBotones([["sr.volverplano", planoUrbanizacion, true]]);
+  ponerBotones([["sr.volverplano", planoUrbanizacion, true], ["portada.contacto", aContacto]]);
 }
 function ponerPuntosVilla(giro) {
   for (const p of ["pb", "pa"]) $(`#srPuntos_${p}`).replaceChildren(...PUNTOS_VILLA[p][giro].map(([sitio, x, y, es360]) => {
@@ -653,7 +746,9 @@ const FOTOS_VILLA = [...PUNTOS_VILLA.pb[0], ...PUNTOS_VILLA.pa[0]].filter((p) =>
   .map(([sitio]) => ({ sitio, img: `media/villa/${sitio}.webp`, es: ESTANCIAS[sitio][0], en: ESTANCIAS[sitio][1] }));
 function abrirEstancia(d) {
   fichaVilla.hidden = true; srEl.classList.add("oscuro");
-  verPunto(d, FOTOS_VILLA, [["sr.volverplanta", () => { cerrarPunto(); abrirVivienda(fichaVilla.dataset.letra); }, true], ["sr.volverplano", () => { cerrarPunto(); planoUrbanizacion(); }]]);
+  verPunto(d, FOTOS_VILLA, [["sr.volverplanta", () => {   // a la planta de la última foto vista
+    if (d.img) fichaVilla.dataset.planta = PUNTOS_VILLA.pa[0].some(([sitio]) => sitio === fotos[fotoIdx].sitio) ? "pa" : "pb";
+    cerrarPunto(); abrirVivienda(fichaVilla.dataset.letra); }, true], ["sr.volverplano", () => { cerrarPunto(); planoUrbanizacion(); }]]);
 }
 
 // ----- planta 5: un punto abre su render (como la galería) o su 360; «Volver a la planta» deja la planta como estaba -----
@@ -685,7 +780,7 @@ function cerrarPunto() {
 function volverALaPlanta() {
   cerrarPunto();
   srEstado.actual = "planta"; $("#srLeyenda").hidden = false; capaPuntos.hidden = false;
-  ponerBotones([["sr.volver", volverALaCasa], ["portada.contacto", () => { salirShowroom(); location.hash = "#contacto"; }, true]]);
+  ponerBotones(botonesPlanta());
 }
 
 // ----- visor de fotos: las flechas solo pasan por la lista desde la que se abrió (la galería o las fotos de ese plano) -----
@@ -725,11 +820,12 @@ $("#srSig").addEventListener("click", () => mostrarFoto(fotoIdx + 1, true));
 
 // ----- controles generales -----
 $$("[data-abrir-showroom]").forEach((b) => b.addEventListener("click", () => abrirShowroom()));
-$("#srSalir").addEventListener("click", salirShowroom);
+$("#srSalir").addEventListener("click", () => salirShowroom());
 $("#srSaltar").addEventListener("click", () => saltar?.());
 addEventListener("keydown", (e) => {
   if (srEl.hidden) return;
-  if (e.key === "Escape") salirShowroom();
+  if (e.key === "Escape" && !pasoAtras()) { if (srEl.classList.contains("completa") && !$("#srGrande").hidden) ponerTamano(false); else salirShowroom(); }
+  if (!fichaVilla.hidden && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { e.preventDefault(); ponerPlanta(e.key === "ArrowRight" ? "pa" : "pb"); }
   if (!$("#srGaleria").hidden && e.key === "ArrowRight") mostrarFoto(fotoIdx + 1, true);
   if (!$("#srGaleria").hidden && e.key === "ArrowLeft") mostrarFoto(fotoIdx - 1, true);
 });
@@ -743,15 +839,15 @@ for (const ev of ["pointerenter", "focus", "touchstart"])
 
 // ?sala=planta abre directamente la planta 5 con sus puntos (para probar planta5.js sin hacer el recorrido)
 if (new URLSearchParams(location.search).get("sala") === "planta") {
-  orientarShowroom(); srEl.hidden = false; document.body.classList.add("en-showroom"); limpiarSala(); mostrarPlanta();
+  orientarShowroom(); mostrarShowroom(); limpiarSala(); mostrarPlanta();
 }
 // ?sala=urbanizacion abre la segunda maqueta (solo para probarla)
 if (new URLSearchParams(location.search).get("sala") === "urbanizacion") {
-  srEl.hidden = false; document.body.classList.add("en-showroom"); limpiarSala(); maquetaUrbanizacion();
+  mostrarShowroom(); limpiarSala(); maquetaUrbanizacion();
 }
 // ?sala=urbplano abre el plano de la urbanización con sus casas (solo para probarlo)
 if (new URLSearchParams(location.search).get("sala") === "urbplano") {
-  srEstado.actual = "urbplano"; orientarShowroom(); srEl.hidden = false; document.body.classList.add("en-showroom"); limpiarSala(); planoUrbanizacion();
+  srEstado.actual = "urbplano"; orientarShowroom(); mostrarShowroom(); limpiarSala(); planoUrbanizacion();
 }
 // ?sala=distribuidor abre el portfolio directamente en la casa (para enlazar o hacer capturas)
 if (new URLSearchParams(location.search).get("sala") === "distribuidor") {
@@ -760,10 +856,13 @@ if (new URLSearchParams(location.search).get("sala") === "distribuidor") {
   corta();
 }
 
+// «Portfolio» en el menú de las demás páginas (index.html#portfolio)
+if (location.hash === "#portfolio") abrirShowroom();
+
 // al llegar desde otra página a una sección (index.html#contacto): el desplazamiento suave se cortaba al cargar
 const irAlAncla = () => { if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" }); };
 irAlAncla();
 if (document.readyState !== "complete") addEventListener("load", irAlAncla, { once: true });
 
 // prueba automática del recorrido (solo en local, con ?autoprueba=<puerto>)
-if (new URLSearchParams(location.search).has("autoprueba")) import("./autoprueba.js?v=202612231432");
+if (new URLSearchParams(location.search).has("autoprueba")) import("./autoprueba.js?v=202612301854");

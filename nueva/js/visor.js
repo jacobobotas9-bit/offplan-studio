@@ -1,10 +1,13 @@
 // Visor a pantalla completa para fotos, 360 y vídeos, con un único lienzo WebGL. Lo usan trabajos.html y las fichas.
 // Cada sección: { id: "renders" | "tours" | "videos" | "webs", carpeta, piezas: [{ src, es, en }] }
-import { Panorama } from "./panorama.js?v=202612231432";
+import { Panorama } from "./panorama.js?v=202612301854";
 const M = "media_trabajos/";
 // Hacia dónde mira cada 360 al abrirse (grados desde el centro); sin esto, varios arrancaban de cara a una pared. Su miniatura sale
 // de esa misma vista: scripts/web/portfolio/miniaturas_servicios.py
 const GIRO = { fs_01: 25, fs_02: -85, fs_03: 125, fs_04: -65 };
+// Las demás: solo el arranque; su miniatura no cambia
+const MIRA = { p12_01: 20, p12_03: 60, p12_04: -15, p12_05: 15, p12_06: 45, p12_07: -50, p12_08: -50, p12_09: 15, p12_10: 15, p12_11: -45,
+  m58_02: 40, m58_03: 15, m58_04: 50, m58_05: 75, m58_06: 50, m58_07: 50, m58_08: 90, m58_09: -30, m58_10: 60, m58_12: -115 };
 const $ = (s) => document.querySelector(s);
 const el = (n, t) => { const e = document.createElement(n); if (t != null) e.textContent = t; return e; };
 
@@ -27,7 +30,7 @@ export function montarVisor({ t, nombre }) {
       try {
         if (!pano || pano.perdido) { pano = new Panorama(el("canvas")); }
         pano.yaw = pano.pitch = 0;
-        await pano.poner(`${url}.webp`, GIRO[p.src] ?? 0, 0); if (yo !== turno || !visor.open) return;
+        await pano.poner(`${url}.webp`, GIRO[p.src] ?? MIRA[p.src] ?? 0, 0); if (yo !== turno || !visor.open) return;
         pano.fov = 75; caja.append(pano.c); pano.pinta();
       } catch { if (yo === turno) caja.append(el("p", t("tr.error"))); }
       return;

@@ -1,5 +1,5 @@
 // Generado por scripts/web/portfolio/montar_paginas.py: los textos se cambian allí. Se suman a los de textos.js.
-import { TEXTOS } from "./textos.js?v=202612231432";
+import { TEXTOS } from "./textos.js?v=202612301854";
 Object.assign(TEXTOS.es, {
  "nav.servicios": "Servicios",
  "portada.pestana": "Renders y tours 360 para vender sobre plano | Off-Plan Studio",
@@ -68,6 +68,9 @@ Object.assign(TEXTOS.es, {
  "form.politica": "política de privacidad",
  "form.capa": "Usaremos estos datos solo para responderte.",
  "form.falta": "Falta algo: revisa los campos marcados.",
+ "form.f.nombre": "Escribe tu nombre.", "form.f.correo": "Escribe un correo completo, con su arroba.",
+ "form.f.mensaje": "Cuéntanos algo del proyecto.", "form.f.privacidad": "Tienes que aceptar la política de privacidad.",
+ "aria.nav": "Principal", "aria.portfolio": "Portfolio interactivo", "aria.secciones": "Secciones",
  "pie.trabajos": "Trabajos",
  "pie.aviso": "Aviso legal",
  "pie.privacidad": "Privacidad",
@@ -133,7 +136,7 @@ Object.assign(TEXTOS.es, {
  "fs.d.partida": "Punto de partida",
  "fs.d.partida.d": "Planos y lista de materiales",
  "fs.d.entrega": "Entregado",
- "fs.d.entrega.d": "8 renders, tour 360 de 4 espacios y vídeo de recorrido",
+ "fs.d.entrega.d": "7 renders, tour 360 de 4 espacios y vídeo de recorrido",
  "fs.renders": "Renders",
  "fs.tour": "Tour 360",
  "fs.tour.d": "Abre una estancia y arrastra para mirar alrededor.",
@@ -246,6 +249,9 @@ Object.assign(TEXTOS.en, {
  "form.politica": "privacy policy",
  "form.capa": "We will only use these details to reply to you.",
  "form.falta": "Something is missing: check the highlighted fields.",
+ "form.f.nombre": "Enter your name.", "form.f.correo": "Enter a full email address, including the @ sign.",
+ "form.f.mensaje": "Tell us something about the project.", "form.f.privacidad": "You need to accept the privacy policy.",
+ "aria.nav": "Main", "aria.portfolio": "Interactive portfolio", "aria.secciones": "Sections",
  "pie.trabajos": "Work",
  "pie.aviso": "Legal notice",
  "pie.privacidad": "Privacy",
@@ -311,7 +317,7 @@ Object.assign(TEXTOS.en, {
  "fs.d.partida": "Starting point",
  "fs.d.partida.d": "Drawings and materials list",
  "fs.d.entrega": "Delivered",
- "fs.d.entrega.d": "8 renders, a 360 tour of 4 spaces and a walkthrough video",
+ "fs.d.entrega.d": "7 renders, a 360 tour of 4 spaces and a walkthrough video",
  "fs.renders": "Renders",
  "fs.tour": "360 tour",
  "fs.tour.d": "Open a room and drag to look around.",

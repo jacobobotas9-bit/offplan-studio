@@ -2,9 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Renders y tours 360 para vender sobre plano | Off-Plan Studio</title>
-<meta name="claude:search" content="Web de un estudio de renders y visualización arquitectónica. Se entra en una casa sobre un acantilado y se recorre un showroom digital con un edificio y una urbanización en maqueta, plantas en 3D, fotos y tours 360, cambiando de sala con botones. Fondo claro, vídeo a pantalla completa y galería de trabajos.">
 <meta name="description" content="Estudio de visualización 3D en Madrid: renders, tours 360, vídeos y webs para enseñar y vender una promoción antes de construirla.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Renders y tours 360 para vender sobre plano | Off-Plan Studio">
@@ -18,13 +17,13 @@
 <link rel="preload" href="media/e_portada_h_hd.webp" as="image" fetchpriority="high" media="(orientation: landscape)">
 <link rel="preload" href="media/e_portada_v_hd.webp" as="image" fetchpriority="high" media="(orientation: portrait)">
 <link rel="icon" href="img/offplan_monograma_negro.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/estilo.css?v=202612231432">
+<link rel="stylesheet" href="css/estilo.css?v=202612301854">
 </head>
 <body>
 
 <header class="barra" id="barra">
   <a class="barra-logo" href="#portada" aria-label="Off-Plan Studio"><img src="img/offplan_principal_negro.svg" alt="Off-Plan Studio" width="160" height="38"></a>
-  <nav class="barra-nav" id="menu" aria-label="Principal">
+  <nav class="barra-nav" id="menu" aria-label="Principal" data-t-aria="aria.nav">
     <button class="enlace" data-abrir-showroom data-t="nav.portfolio">Portfolio</button>
     <a href="#galeria" data-t="nav.galeria">Galería</a>
     <a href="#servicios" data-t="nav.servicios">Servicios</a>
@@ -39,18 +38,90 @@
 
 <main>
   <section class="portada" id="portada">
-    <picture><source srcset="media/e_portada_v_hd.webp" media="(orientation: portrait)"><img class="portada-foto" id="portadaFoto" src="media/e_portada_h_hd.webp" alt="" fetchpriority="high"></picture>
-    <div class="portada-contenido">
-      <img class="portada-logo" src="img/offplan_vertical_negro.svg" alt="Off-Plan Studio" width="200" height="140">
+    <div class="portada-texto">
       <h1 data-t="portada.titulo">Enseña tu promoción antes de construirla.</h1>
-      <p class="portada-sub" data-t="portada.sub">Renders, tours 360 y vídeos para vender sobre plano.</p>
-      <div class="portada-botones">
-        <button class="explora" data-abrir-showroom>
-          <span data-t="portada.explora">Explora nuestro portfolio interactivo</span>
-          <svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
-        </button>
+      <div>
+        <p class="portada-sub" data-t="portada.sub">Renders, tours 360 y vídeos para vender sobre plano.</p>
         <a class="portada-contacto" href="#contacto" data-t="portada.proyecto">Cuéntanos tu proyecto</a>
       </div>
+    </div>
+    <!-- el portfolio va en esta ventana; en el móvil, o con «Ampliar», ocupa toda la pantalla (app.js, ponerTamano) -->
+    <div class="ventana" id="ventana">
+      <picture><source srcset="media/e_portada_v_hd.webp" media="(orientation: portrait)"><img class="portada-foto" id="portadaFoto" src="media/e_portada_h_hd.webp" alt="" fetchpriority="high"></picture>
+      <button class="explora" data-abrir-showroom>
+        <span data-t="portada.explora">Explora nuestro portfolio interactivo</span>
+        <svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      </button>
+      <div class="showroom" id="showroom" hidden role="region" aria-label="Portfolio interactivo" data-t-aria="aria.portfolio">
+        <img class="sr-quieta" id="srQuieta" alt="">
+        <video class="sr-video" id="srA" muted playsinline preload="auto"></video>
+        <video class="sr-video" id="srB" muted playsinline preload="auto"></video>
+        <img class="sr-velo" id="srVelo" alt="">
+        <div class="sr-puntos" id="srPuntos" hidden aria-hidden="true"></div>
+        <div class="sr-plantas" id="srPlantas" hidden></div>
+        <div class="sr-casas" id="srCasas" hidden></div>
+        <div class="sr-villa" id="srVilla" data-planta="pb" hidden>
+          <div class="villa-panel">
+            <p class="villa-titulo" aria-live="polite"><span id="srVillaNombre"></span><strong id="srPlantaNombre"></strong></p>
+            <div class="villa-letras" id="srLetras"></div>
+            <p class="villa-leyenda"><span class="ley"><i class="ley-render" aria-hidden="true"></i><span data-t="ley.renders">Renders</span></span> <span class="ley"><i class="ley-360" aria-hidden="true">360</i><span data-t="ley.360">Tours 360</span></span></p>
+          </div>
+          <div class="villa-plantas">
+            <div class="villa-plano villa-pb"><div class="villa-giro"><img src="media/villa_pb_0.webp" alt="" loading="lazy"><img src="media/villa_pb_180.webp" alt="" loading="lazy"></div><div id="srPuntos_pb"></div></div>
+            <div class="villa-plano villa-pa"><div class="villa-giro"><img src="media/villa_pa_0.webp" alt="" loading="lazy"><img src="media/villa_pa_180.webp" alt="" loading="lazy"></div><div id="srPuntos_pa"></div></div>
+          </div>
+          <button class="villa-otra" id="srOtraPlanta"><span></span><svg width="26" height="14" viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
+        </div>
+        <canvas class="sr-360" id="sr360" hidden></canvas>
+        <video class="sr-cine" id="srCine" playsinline controls preload="none" hidden></video>
+        <p class="sr-gira" data-t="sr.gira">Gira el móvil para verlo en grande</p>
+
+        <div class="sr-capa" id="srCapa">
+          <div class="sr-arriba">
+            <img class="sr-logo" src="img/offplan_monograma_negro.svg" alt="" width="34" height="34">
+            <div class="sr-arriba-der">
+              <button class="sr-pildora" id="srSonido" hidden data-t="sr.sonido">Sonido</button>
+              <button class="sr-pildora" id="srSaltar" hidden><span data-t="sr.saltar.largo">Saltar el recorrido</span> ›</button>
+              <button class="sr-pildora" id="srGrande" data-t="sr.ampliar">Ampliar</button>
+              <button class="sr-pildora" id="srSalir"><span data-t="sr.salir">Salir</span> ✕</button>
+            </div>
+          </div>
+
+          <div class="sr-rueda" id="srRueda" hidden><span class="sr-raton" aria-hidden="true"></span><span data-t="sr.rueda">Baja con la rueda del ratón</span></div>
+          <i class="sr-avance" id="srAvance" aria-hidden="true" hidden></i>
+
+          <div class="sr-puertas" id="srPuertas" hidden>
+            <button class="sr-puerta" data-sala="cine"><span data-t="sr.cine">Vídeos cinemáticos</span></button>
+            <button class="sr-puerta" data-sala="360"><span data-t="sr.360">Tour 360</span></button>
+            <button class="sr-puerta" data-sala="maqueta"><span data-t="sr.maqueta">Showroom digital</span></button>
+          </div>
+
+          <div class="sr-abajo">
+            <!-- planta final: los puntos son una muestra, no botones (Jacobo, 2026-12-09) -->
+            <div class="sr-leyenda" id="srLeyenda" hidden>
+              <strong data-t="ley.titulo">Planta de ejemplo</strong>
+              <span class="ley"><i class="ley-render" aria-hidden="true"></i><span data-t="ley.renders">Renders</span></span>
+              <span class="ley"><i class="ley-360" aria-hidden="true">360</i><span data-t="ley.360">Tours 360</span></span>
+              <p data-t="ley.aviso">Aquí los puntos no se pulsan. En la web de tu promoción, cada uno abre su render o su 360.</p>
+            </div>
+            <p class="sr-nota" id="srNota"></p>
+            <div class="sr-botones" id="srBotones"></div>
+            <div class="sr-tours" id="srTours" hidden></div>
+            <div class="sr-tours" id="srCines" hidden></div>
+          </div>
+        </div>
+
+        <div class="sr-galeria" id="srGaleria" hidden>
+          <img id="srFoto" alt="">
+          <button class="sr-flecha izq" id="srAnt" aria-label="Anterior" data-t-aria="tr.ant">‹</button>
+          <button class="sr-flecha der" id="srSig" aria-label="Siguiente" data-t-aria="tr.sig">›</button>
+          <div class="sr-galeria-pie"><span id="srPie"></span><span id="srCuenta"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ventana-pie">
+      <p data-t="ventana.que">Una demostración de varios de nuestros servicios en un pequeño portfolio interactivo: entra en la casa y explora sus vídeos, tours 360, maquetas y planos en 3D.</p>
+      <p class="tenue" data-t="ventana.aviso">Los proyectos y ambientes de este portfolio son inventados: los ha creado nuestro equipo como demostración.</p>
     </div>
   </section>
 
@@ -186,74 +257,6 @@
 </footer>
 
 <!-- Portfolio interactivo: película de tramos con cruces (skill web-fluida) -->
-<div class="showroom" id="showroom" hidden aria-modal="true" role="dialog" aria-label="Portfolio interactivo">
-  <img class="sr-quieta" id="srQuieta" alt="">
-  <video class="sr-video" id="srA" muted playsinline preload="auto"></video>
-  <video class="sr-video" id="srB" muted playsinline preload="auto"></video>
-  <img class="sr-velo" id="srVelo" alt="">
-  <div class="sr-puntos" id="srPuntos" hidden aria-hidden="true"></div>
-  <div class="sr-plantas" id="srPlantas" hidden></div>
-  <div class="sr-casas" id="srCasas" hidden></div>
-  <div class="sr-villa" id="srVilla" hidden>
-    <strong id="srVillaNombre" aria-live="polite"></strong>
-    <div class="villa-letras" id="srLetras"></div>
-    <div class="villa-plantas"><div class="villa-caja">
-      <figure class="villa-pb">
-        <div class="villa-plano"><div class="villa-giro"><img src="media/villa_pb_0.webp" alt="" loading="lazy"><img src="media/villa_pb_180.webp" alt="" loading="lazy"></div><div id="srPuntos_pb"></div></div>
-        <figcaption data-t="sr.plantabaja">Planta baja</figcaption>
-      </figure>
-      <figure class="villa-pa">
-        <div class="villa-plano"><div class="villa-giro"><img src="media/villa_pa_0.webp" alt="" loading="lazy"><img src="media/villa_pa_180.webp" alt="" loading="lazy"></div><div id="srPuntos_pa"></div></div>
-        <figcaption data-t="sr.plantaalta">Planta alta</figcaption>
-      </figure>
-    </div></div>
-    <p class="villa-leyenda"><span class="ley"><i class="ley-render" aria-hidden="true"></i><span data-t="ley.renders">Renders</span></span> <span class="ley"><i class="ley-360" aria-hidden="true">360</i><span data-t="ley.360">Tours 360</span></span></p>
-  </div>
-  <canvas class="sr-360" id="sr360" hidden></canvas>
-  <video class="sr-cine" id="srCine" playsinline controls preload="none" hidden></video>
-  <p class="sr-gira" data-t="sr.gira">Gira el móvil para verlo en grande</p>
-
-  <div class="sr-capa" id="srCapa">
-    <div class="sr-arriba">
-      <img class="sr-logo" src="img/offplan_monograma_negro.svg" alt="" width="34" height="34">
-      <div class="sr-arriba-der">
-        <button class="sr-pildora" id="srSonido" hidden data-t="sr.sonido">Sonido</button>
-        <button class="sr-pildora" id="srSaltar" hidden><span data-t="sr.saltar.largo">Saltar el recorrido</span> ›</button>
-        <button class="sr-pildora" id="srSalir"><span data-t="sr.salir">Salir</span> ✕</button>
-      </div>
-    </div>
-
-    <div class="sr-rueda" id="srRueda" hidden><span class="sr-raton" aria-hidden="true"></span><span data-t="sr.rueda">Baja con la rueda del ratón</span></div>
-
-    <div class="sr-puertas" id="srPuertas" hidden>
-      <button class="sr-puerta" data-sala="cine"><span data-t="sr.cine">Vídeos cinemáticos</span></button>
-      <button class="sr-puerta" data-sala="360"><span data-t="sr.360">Tour 360</span></button>
-      <button class="sr-puerta" data-sala="maqueta"><span data-t="sr.maqueta">Showroom digital</span></button>
-    </div>
-
-    <div class="sr-abajo">
-      <!-- planta final: los puntos son una muestra, no botones (Jacobo, 2026-12-09) -->
-      <div class="sr-leyenda" id="srLeyenda" hidden>
-        <strong data-t="ley.titulo">Planta de ejemplo</strong>
-        <span class="ley"><i class="ley-render" aria-hidden="true"></i><span data-t="ley.renders">Renders</span></span>
-        <span class="ley"><i class="ley-360" aria-hidden="true">360</i><span data-t="ley.360">Tours 360</span></span>
-        <p data-t="ley.aviso">Aquí los puntos no se pulsan. En la web de tu promoción, cada uno abre su render o su 360.</p>
-      </div>
-      <p class="sr-nota" id="srNota"></p>
-      <div class="sr-botones" id="srBotones"></div>
-      <div class="sr-tours" id="srTours" hidden></div>
-      <div class="sr-tours" id="srCines" hidden></div>
-    </div>
-  </div>
-
-  <div class="sr-galeria" id="srGaleria" hidden>
-    <img id="srFoto" alt="">
-    <button class="sr-flecha izq" id="srAnt" aria-label="Anterior">‹</button>
-    <button class="sr-flecha der" id="srSig" aria-label="Siguiente">›</button>
-    <div class="sr-galeria-pie"><span id="srPie"></span><span id="srCuenta"></span></div>
-  </div>
-</div>
-
-<script type="module" src="js/app.js?v=202612231432"></script>
+<script type="module" src="js/app.js?v=202612301854"></script>
 </body>
 </html>
