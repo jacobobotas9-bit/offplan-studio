@@ -1,5 +1,5 @@
 // Generado por scripts/web/portfolio/montar_paginas.py: los textos se cambian allí. Se suman a los de textos.js.
-import { TEXTOS } from "./textos.js?v=202612302035";
+import { TEXTOS } from "./textos.js?v=202612310058";
 Object.assign(TEXTOS.es, {
  "nav.servicios": "Servicios",
  "portada.pestana": "Renders y tours 360 para vender sobre plano | Off-Plan Studio",

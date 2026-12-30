@@ -1,18 +1,18 @@
 // Off-Plan Studio · web y portfolio interactivo (esqueleto, paso 4 del PLAN).
 // La película de tramos sigue la skill web-fluida: imagen quieta debajo, dos <video> que se alternan,
 // arranque cuando el primer fotograma está en pantalla, precarga con fetch → blob y plan B si no arranca.
-import { TEXTOS, GALERIA } from "./textos.js?v=202612302035";
-import "./textos_paginas.js?v=202612302035";
-import "./textos_rediseno.js?v=202612302035";
-import { TOURS } from "./tours360.js?v=202612302035";
-import { Panorama, traer } from "./panorama.js?v=202612302035";
-import * as sonido from "./sonido.js?v=202612302035";
-import { PLANTA5 } from "./planta5.js?v=202612302035";
-import { CASAS, PUNTOS_VILLA, ESTANCIAS } from "./villa.js?v=202612302035";
-import { CINE } from "./cine.js?v=202612302035";
-import { montarMenu } from "./menu.js?v=202612302035";
-import { montarPlano } from "./plano.js?v=202612302035";
-import { descripcion } from "./descripcion.js?v=202612302035";
+import { TEXTOS, GALERIA } from "./textos.js?v=202612310058";
+import "./textos_paginas.js?v=202612310058";
+import "./textos_rediseno.js?v=202612310058";
+import { TOURS } from "./tours360.js?v=202612310058";
+import { Panorama, traer } from "./panorama.js?v=202612310058";
+import * as sonido from "./sonido.js?v=202612310058";
+import { PLANTA5 } from "./planta5.js?v=202612310058";
+import { CASAS, PUNTOS_VILLA, ESTANCIAS } from "./villa.js?v=202612310058";
+import { CINE } from "./cine.js?v=202612310058";
+import { montarMenu } from "./menu.js?v=202612310058";
+import { montarPlano } from "./plano.js?v=202612310058";
+import { descripcion } from "./descripcion.js?v=202612310058";
 
 // Un solo clip continuo (Unreal) en vez de t5_edificio + t6_dron + t7_torre; acaba en el encuadre «torre». false = comportamiento anterior.
 const EDIFICIO_CONTINUO = true;
@@ -540,7 +540,7 @@ $$(".sr-puerta").forEach((b) => b.addEventListener("click", () => {
 
 // ----- vídeos cinemáticos: la casa se apaga y la película va en grande; abajo, la tira de todas -----
 const cineEl = $("#srCine");
-let pelicula = null;
+let pelicula = null, cineCallado = false;
 function pintarCines() {
   const caja = $("#srCines"); caja.textContent = "";
   CINE.forEach((f, i) => {
@@ -557,7 +557,12 @@ function verPelicula(i) {
   const f = CINE[i];
   cineEl.poster = `media/cine/${f.src}_p.webp`; cineEl.src = `media/cine/${f.src}.mp4`;
   cineEl.hidden = false; cineEl.offsetWidth; cineEl.classList.add("visible");
-  cineEl.muted = false; cineEl.play().catch(() => { cineEl.muted = true; cineEl.play().catch(() => {}); });
+  // suena; si el navegador no deja, va sin sonido. Si quien mira la silencia, sigue silenciada en la siguiente
+  if (cineCallado) { cineCallado = false; cineEl.muted = false; }
+  cineEl.play().catch((e) => {
+    if (e.name !== "NotAllowedError") return;
+    cineCallado = cineEl.muted = true; cineEl.play().catch(() => {});
+  });
 }
 cineEl.addEventListener("ended", () => { if (pelicula !== null && pelicula + 1 < CINE.length) verPelicula(pelicula + 1); });
 function cerrarCine() {
@@ -867,4 +872,4 @@ irAlAncla();
 if (document.readyState !== "complete") addEventListener("load", irAlAncla, { once: true });
 
 // prueba automática del recorrido (solo en local, con ?autoprueba=<puerto>)
-if (new URLSearchParams(location.search).has("autoprueba")) import("./autoprueba.js?v=202612302035");
+if (new URLSearchParams(location.search).has("autoprueba")) import("./autoprueba.js?v=202612310058");

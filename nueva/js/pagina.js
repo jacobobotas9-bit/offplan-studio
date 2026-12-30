@@ -1,12 +1,12 @@
 // Páginas sencillas (servicios, ficha, legales): idioma, menú del móvil y, si la página lo lleva, el visor con las piezas
 // de Fernando el Santo. Cuando haya más fichas, la obra se leerá de la propia página.
-import { TEXTOS } from "./textos.js?v=202612302035";
-import "./textos_paginas.js?v=202612302035";
-import "./textos_rediseno.js?v=202612302035";
-import { descripcion } from "./descripcion.js?v=202612302035";
-import { TRABAJOS } from "./trabajos_datos.js?v=202612302035";
-import { montarVisor, pieza } from "./visor.js?v=202612302035";
-import { montarMenu } from "./menu.js?v=202612302035";
+import { TEXTOS } from "./textos.js?v=202612310058";
+import "./textos_paginas.js?v=202612310058";
+import "./textos_rediseno.js?v=202612310058";
+import { descripcion } from "./descripcion.js?v=202612310058";
+import { TRABAJOS } from "./trabajos_datos.js?v=202612310058";
+import { montarVisor, pieza } from "./visor.js?v=202612310058";
+import { montarMenu } from "./menu.js?v=202612310058";
 const $ = (s) => document.querySelector(s), $$ = (s) => document.querySelectorAll(s);
 const guardado = () => { try { return localStorage.getItem("idioma"); } catch { return null; } };
 let idioma = guardado() || (navigator.language?.toLowerCase().startsWith("es") ? "es" : "en");

@@ -1,5 +1,5 @@
 // «Del plano a la imagen»: plano 3D de la villa con puntos; al elegir una estancia cambia el render de al lado.
-import { PUNTOS_VILLA, ESTANCIAS } from "./villa.js?v=202612302035";
+import { PUNTOS_VILLA, ESTANCIAS } from "./villa.js?v=202612310058";
 const $ = (s) => document.querySelector(s);
 export function montarPlano(idiomaActual) {
   const caja = $("#planoCaja"); if (!caja) return () => {};

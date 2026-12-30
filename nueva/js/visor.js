@@ -1,6 +1,6 @@
 // Visor a pantalla completa para fotos, 360 y vídeos, con un único lienzo WebGL. Lo usan trabajos.html y las fichas.
 // Cada sección: { id: "renders" | "tours" | "videos" | "webs", carpeta, piezas: [{ src, es, en }] }
-import { Panorama } from "./panorama.js?v=202612302035";
+import { Panorama } from "./panorama.js?v=202612310058";
 const M = "media_trabajos/";
 // Hacia dónde mira cada 360 al abrirse (grados desde el centro); sin esto, varios arrancaban de cara a una pared. Su miniatura sale
 // de esa misma vista: scripts/web/portfolio/miniaturas_servicios.py
