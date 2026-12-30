@@ -1,15 +1,18 @@
 // Off-Plan Studio · web y portfolio interactivo (esqueleto, paso 4 del PLAN).
 // La película de tramos sigue la skill web-fluida: imagen quieta debajo, dos <video> que se alternan,
 // arranque cuando el primer fotograma está en pantalla, precarga con fetch → blob y plan B si no arranca.
-import { TEXTOS, GALERIA } from "./textos.js?v=202612301854";
-import "./textos_paginas.js?v=202612301854";
-import { TOURS } from "./tours360.js?v=202612301854";
-import { Panorama, traer } from "./panorama.js?v=202612301854";
-import * as sonido from "./sonido.js?v=202612301854";
-import { PLANTA5 } from "./planta5.js?v=202612301854";
-import { CASAS, PUNTOS_VILLA, ESTANCIAS } from "./villa.js?v=202612301854";
-import { CINE } from "./cine.js?v=202612301854";
-import { montarMenu } from "./menu.js?v=202612301854";
+import { TEXTOS, GALERIA } from "./textos.js?v=202612302032";
+import "./textos_paginas.js?v=202612302032";
+import "./textos_rediseno.js?v=202612302032";
+import { TOURS } from "./tours360.js?v=202612302032";
+import { Panorama, traer } from "./panorama.js?v=202612302032";
+import * as sonido from "./sonido.js?v=202612302032";
+import { PLANTA5 } from "./planta5.js?v=202612302032";
+import { CASAS, PUNTOS_VILLA, ESTANCIAS } from "./villa.js?v=202612302032";
+import { CINE } from "./cine.js?v=202612302032";
+import { montarMenu } from "./menu.js?v=202612302032";
+import { montarPlano } from "./plano.js?v=202612302032";
+import { descripcion } from "./descripcion.js?v=202612302032";
 
 // Un solo clip continuo (Unreal) en vez de t5_edificio + t6_dron + t7_torre; acaba en el encuadre «torre». false = comportamiento anterior.
 const EDIFICIO_CONTINUO = true;
@@ -31,9 +34,10 @@ const guardado = () => { try { return localStorage.getItem("idioma"); } catch { 
 const guardar = (l) => { try { localStorage.setItem("idioma", l); } catch { /* sin guardar */ } };
 let idioma = guardado() || (navigator.language?.toLowerCase().startsWith("es") ? "es" : "en");
 const t = (k) => TEXTOS[idioma][k] ?? TEXTOS.es[k] ?? k;
+const pintarPlano = montarPlano(() => idioma);
 function aplicarIdioma(l) {
   idioma = l; guardar(l);
-  document.documentElement.lang = l; document.title = TEXTOS[l]["portada.pestana"];
+  document.documentElement.lang = l; document.title = TEXTOS[l]["portada.pestana"]; descripcion(l);
   $$("[data-t]").forEach((el) => { el.textContent = t(el.dataset.t); });
   $$("[data-t-ph]").forEach((el) => { el.placeholder = t(el.dataset.tPh); });
   $$("[data-t-alt]").forEach((el) => { el.alt = t(el.dataset.tAlt); });
@@ -46,7 +50,7 @@ function aplicarIdioma(l) {
   if (!$("#srTours").hidden) pintarTira();
   if (!$("#srCines").hidden) pintarCines();
   if (!$("#srPlantas").hidden) colocarPlantas();
-  rotularCasas();
+  rotularCasas(); pintarPlano();
 }
 $("#idioma").addEventListener("click", () => aplicarIdioma(idioma === "es" ? "en" : "es"));
 
@@ -111,7 +115,7 @@ videos.forEach((v) => { v.muted = v.defaultMuted = true; v.playsInline = true; v
 const blobs = new Map();
 let colaPrecarga = Promise.resolve();
 function precargar(...urls) {
-  if (ahorroDatos()) return;
+  if (ahorroDatos() || movimientoReducido.matches) return;
   for (const u of urls) {
     if (blobs.has(u)) continue;
     const p = (colaPrecarga = colaPrecarga.then(() => fetch(u).then((r) => (r.ok ? r.blob() : null))
@@ -471,7 +475,6 @@ async function abrirShowroom({ galeria } = {}) {
   if (srEstado.desdePagina) { quieta.removeAttribute("src"); abrirGaleria(galeria); return; }
   srEstado.actual = "portada";
   quieta.src = estadoUrl("portada");
-  precargar(tramoUrl("t1_entrada"));
   await tramo("t1_entrada", "distribuidor");
   if (!srEl.hidden) { distribuidor(); nitida("distribuidor"); }
 }
@@ -652,14 +655,21 @@ async function verEdificio() {
     const entero = await tramo(n, e, pasos[i + 1]?.[0]);
     if (!entero) cadenaCortada = true;
   }
+  if (!srEl.hidden) elegirEnTorre();
+}
+async function volverAlEdificio() {
+  await fundirA(nitidaUrl("torre"));
   if (srEl.hidden) return;
+  limpiarSala(); srEl.classList.add("oscuro"); elegirEnTorre();
+}
+async function elegirEnTorre() {
   modo("torre"); quieta.src = estadoUrl("torre"); srEstado.actual = "torre"; nitida("torre");
   if (!(await elegirPlanta())) return;
   await tramo("t8_planta", "planta");
   if (srEl.hidden) return;
   mostrarPlanta();
 }
-const botonesPlanta = () => [["sr.volversala", volverALaSala], ["sr.volver", volverALaCasa], ["portada.contacto", aContacto, true]];
+const botonesPlanta = () => [["sr.volveredificio", volverAlEdificio], ["sr.volversala", volverALaSala], ["sr.volver", volverALaCasa], ["portada.contacto", aContacto, true]];
 function mostrarPlanta() {
   modo("planta"); quieta.src = estadoUrl("planta");
   srEstado.actual = "planta"; srEl.classList.add("oscuro");
@@ -819,7 +829,7 @@ $("#srSig").addEventListener("click", () => mostrarFoto(fotoIdx + 1, true));
 }
 
 // ----- controles generales -----
-$$("[data-abrir-showroom]").forEach((b) => b.addEventListener("click", () => abrirShowroom()));
+$$("[data-abrir-showroom]").forEach((b) => b.addEventListener("click", () => (b.dataset.salaDirecta ? abrirDirecta(b.dataset.salaDirecta) : abrirShowroom())));
 $("#srSalir").addEventListener("click", () => salirShowroom());
 $("#srSaltar").addEventListener("click", () => saltar?.());
 addEventListener("keydown", (e) => {
@@ -833,28 +843,20 @@ sonido.preparar($("#srSonido"));
 
 // ---------------- arranque ----------------
 aplicarIdioma(idioma);
-// el primer tramo pesa: se baja cuando alguien se acerca al botón del portfolio, no al abrir la página
-for (const ev of ["pointerenter", "focus", "touchstart"])
-  $$("[data-abrir-showroom]").forEach((b) => b.addEventListener(ev, () => precargar(tramoUrl("t1_entrada")), { once: true, passive: true }));
 
-// ?sala=planta abre directamente la planta 5 con sus puntos (para probar planta5.js sin hacer el recorrido)
-if (new URLSearchParams(location.search).get("sala") === "planta") {
-  orientarShowroom(); mostrarShowroom(); limpiarSala(); mostrarPlanta();
+// entrar directamente en una sala: botones con data-sala-directa y enlaces index.html?sala=…
+const DIRECTAS = {
+  360: () => SALAS[360](), cine: () => SALAS.cine(), maqueta: () => SALAS.maqueta(),
+  distribuidor: () => { distribuidor(); nitida("distribuidor"); },
+  planta: mostrarPlanta, urbanizacion: maquetaUrbanizacion, urbplano: planoUrbanizacion,
+};
+function abrirDirecta(nombre) {
+  if (!Object.hasOwn(DIRECTAS, nombre)) return;
+  srEstado.desdePagina = false; srEstado.actual = nombre === "urbplano" ? nombre : "distribuidor";
+  orientarShowroom(); quieta.src = estadoUrl("distribuidor");
+  mostrarShowroom(); limpiarSala(); anotar(1); DIRECTAS[nombre]();
 }
-// ?sala=urbanizacion abre la segunda maqueta (solo para probarla)
-if (new URLSearchParams(location.search).get("sala") === "urbanizacion") {
-  mostrarShowroom(); limpiarSala(); maquetaUrbanizacion();
-}
-// ?sala=urbplano abre el plano de la urbanización con sus casas (solo para probarlo)
-if (new URLSearchParams(location.search).get("sala") === "urbplano") {
-  srEstado.actual = "urbplano"; orientarShowroom(); mostrarShowroom(); limpiarSala(); planoUrbanizacion();
-}
-// ?sala=distribuidor abre el portfolio directamente en la casa (para enlazar o hacer capturas)
-if (new URLSearchParams(location.search).get("sala") === "distribuidor") {
-  abrirShowroom();
-  const corta = () => (saltar ? saltar() : setTimeout(corta, 30));
-  corta();
-}
+abrirDirecta(new URLSearchParams(location.search).get("sala"));
 
 // «Portfolio» en el menú de las demás páginas (index.html#portfolio)
 if (location.hash === "#portfolio") abrirShowroom();
@@ -865,4 +867,4 @@ irAlAncla();
 if (document.readyState !== "complete") addEventListener("load", irAlAncla, { once: true });
 
 // prueba automática del recorrido (solo en local, con ?autoprueba=<puerto>)
-if (new URLSearchParams(location.search).has("autoprueba")) import("./autoprueba.js?v=202612301854");
+if (new URLSearchParams(location.search).has("autoprueba")) import("./autoprueba.js?v=202612302032");

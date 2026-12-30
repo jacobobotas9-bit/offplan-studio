@@ -258,7 +258,7 @@ button.punto:hover { box-shadow: 0 0 0 5px rgba(244, 240, 230, .35); }
 .sr-plantas > *::before { content: ""; position: absolute; left: 6px; width: 22px; height: 1px; background: currentColor; opacity: .55; }
 .sr-plantas button { pointer-events: auto; cursor: pointer; height: calc(var(--alto) * 1.15); margin-left: 28px; padding: 0 14px; border-radius: 99px; background: var(--blanco); color: var(--negro); font-weight: 600; z-index: 1; transition: scale .2s ease; }
 .sr-plantas button::before { left: -22px; background: var(--blanco); opacity: 1; }
-.sr-plantas button::after { content: ""; position: absolute; inset: -12px -16px -12px -60px; }   /* más sitio para acertar con el dedo */
+.sr-plantas button::after { content: ""; position: absolute; inset: min(-12px, (var(--alto) * 1.15 - 44px) / 2) -16px min(-12px, (var(--alto) * 1.15 - 44px) / 2) -60px; }   /* más sitio para acertar con el dedo */
 .sr-plantas button:hover { scale: 1.08; }
 /* urbanización: el nombre sobre cada casa y, al pulsarla, las dos plantas de la villa (app.js, CASAS) */
 .sr-casas { position: absolute; inset: 0; pointer-events: none; }

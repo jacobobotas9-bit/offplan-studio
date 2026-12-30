@@ -1,9 +1,11 @@
 // Página aparte con todos los trabajos. Una sección sin material no aparece. Las fotos grandes, los 360 y los vídeos
 // se descargan solo al abrirlos, y hay un único visor con un único lienzo WebGL.
-import { TEXTOS } from "./textos.js?v=202612301854";
-import "./textos_paginas.js?v=202612301854";
-import { TRABAJOS } from "./trabajos_datos.js?v=202612301854";
-import { montarVisor, pieza } from "./visor.js?v=202612301854";
+import { TEXTOS } from "./textos.js?v=202612302032";
+import "./textos_paginas.js?v=202612302032";
+import "./textos_rediseno.js?v=202612302032";
+import { descripcion } from "./descripcion.js?v=202612302032";
+import { TRABAJOS } from "./trabajos_datos.js?v=202612302032";
+import { montarVisor, pieza } from "./visor.js?v=202612302032";
 
 const $ = (s) => document.querySelector(s);
 const el = (n, c, t) => { const e = document.createElement(n); if (c) e.className = c; if (t != null) e.textContent = t; return e; };
@@ -23,7 +25,7 @@ const nombre = (p) => (p.obra ? `${p.obra} · ${p[idioma]}` : p[idioma]);
 const abrir = montarVisor({ t, nombre });
 
 function pintar() {
-  document.documentElement.lang = idioma; document.title = `${t("tr.titulo")} · Off-Plan Studio`;
+  document.documentElement.lang = idioma; descripcion(idioma); document.title = `${t("tr.titulo")} · Off-Plan Studio`;
   document.querySelectorAll("[data-t]").forEach((e) => { e.textContent = t(e.dataset.t); });
   $("#idioma").textContent = idioma === "es" ? "EN" : "ES";
   document.querySelectorAll("[data-t-aria]").forEach((e) => { e.setAttribute("aria-label", t(e.dataset.tAria)); });

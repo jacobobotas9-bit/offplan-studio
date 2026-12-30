@@ -1,10 +1,12 @@
 // Páginas sencillas (servicios, ficha, legales): idioma, menú del móvil y, si la página lo lleva, el visor con las piezas
 // de Fernando el Santo. Cuando haya más fichas, la obra se leerá de la propia página.
-import { TEXTOS } from "./textos.js?v=202612301854";
-import "./textos_paginas.js?v=202612301854";
-import { TRABAJOS } from "./trabajos_datos.js?v=202612301854";
-import { montarVisor, pieza } from "./visor.js?v=202612301854";
-import { montarMenu } from "./menu.js?v=202612301854";
+import { TEXTOS } from "./textos.js?v=202612302032";
+import "./textos_paginas.js?v=202612302032";
+import "./textos_rediseno.js?v=202612302032";
+import { descripcion } from "./descripcion.js?v=202612302032";
+import { TRABAJOS } from "./trabajos_datos.js?v=202612302032";
+import { montarVisor, pieza } from "./visor.js?v=202612302032";
+import { montarMenu } from "./menu.js?v=202612302032";
 const $ = (s) => document.querySelector(s), $$ = (s) => document.querySelectorAll(s);
 const guardado = () => { try { return localStorage.getItem("idioma"); } catch { return null; } };
 let idioma = guardado() || (navigator.language?.toLowerCase().startsWith("es") ? "es" : "en");
@@ -20,7 +22,7 @@ const abrir = $("#visor") && montarVisor({ t, nombre: (p) => `${OBRA} · ${p[idi
 $$("[data-ver]").forEach((b) => b.addEventListener("click", () => { const [s, i] = b.dataset.ver.split(":"); abrir(SEC[s], +i); }));
 
 function pintar() {
-  document.documentElement.lang = idioma; document.title = t(document.documentElement.dataset.titulo);
+  document.documentElement.lang = idioma; descripcion(idioma); document.title = t(document.documentElement.dataset.titulo);
   $$("[data-t]").forEach((e) => { e.textContent = t(e.dataset.t); });
   $$("[data-t-alt]").forEach((e) => { e.alt = t(e.dataset.tAlt); });
   $$("[data-t-aria]").forEach((e) => { e.setAttribute("aria-label", t(e.dataset.tAria)); });

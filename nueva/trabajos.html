@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Trabajos · Off-Plan Studio</title>
-<meta name="description" content="Renders, tours 360, recorridos y webs de Off-Plan Studio.">
-<meta name="theme-color" content="#f2f2ef">
+<meta name="description" content="Renders, tours 360, recorridos y webs de Off-Plan Studio." data-en="Renders, 360 tours, walkthroughs and websites by Off-Plan Studio.">
+<meta name="theme-color" content="#f5f1ea">
 <meta name="robots" content="noindex">
 <link rel="preload" href="fuentes/Jost-variable.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="icon" href="img/offplan_monograma_negro.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/estilo.css?v=202612301854">
-<link rel="stylesheet" href="css/trabajos.css?v=202612301854">
+<link rel="stylesheet" href="css/estilo.css?v=202612302032">
+<link rel="stylesheet" href="css/trabajos.css?v=202612302032">
+<link rel="stylesheet" href="css/rediseno.css?v=202612302032">
 </head>
 <body class="trabajos">
 <header class="barra solida">
@@ -21,14 +22,25 @@
   </div>
 </header>
 <main>
+  <div class="tr-todo">
   <div class="tr-cabeza"><h1 data-t="tr.titulo">Trabajos</h1><p data-t="tr.sub">Todo lo que hemos hecho, por secciones.</p></div>
   <nav class="tr-indice" id="indice" aria-label="Secciones" data-t-aria="aria.secciones"></nav>
   <div id="secciones"></div>
+  </div>
+<section class="seccion banda noche cierre">
+  <h2 data-t="pg.parecido">¿Tienes un proyecto parecido?</h2>
+  <p data-t="pg.parecido.d">Cuéntanos qué es y en qué punto está.</p>
+  <a class="boton" href="index.html#contacto" data-t="portada.proyecto">Cuéntanos tu proyecto</a>
+</section>
 </main>
 <footer class="pie">
-  <img src="img/offplan_principal_negro.svg" alt="Off-Plan Studio" width="130" height="31">
-  <nav class="pie-nav" aria-label="Legal"><a href="trabajos.html" data-t="pie.trabajos">Trabajos</a><a href="aviso-legal.html" data-t="pie.aviso">Aviso legal</a><a href="privacidad.html" data-t="pie.privacidad">Privacidad</a></nav>
-  <span data-t="pie.derechos">© 2026 Off-Plan Studio</span>
+  <div class="pie-arriba">
+    <div><img class="pie-logo" src="img/offplan_principal_blanco.svg" alt="Off-Plan Studio" width="320" height="76"><p data-t="pie.lema">Renders, tours 360, vídeos y webs para vender sobre plano.</p></div>
+    <nav aria-label="Servicios" data-t-aria="nav.servicios"><h4 data-t="nav.servicios">Servicios</h4><a href="renders.html" data-t="serv.renders">Renders</a><a href="tour-360.html" data-t="serv.360">Tour 360</a><a href="video.html" data-t="serv.video">Vídeo</a><a href="web-interactiva.html" data-t="serv.web">Web interactiva</a></nav>
+    <nav aria-label="Estudio" data-t-aria="pie.estudio"><h4 data-t="pie.estudio">Estudio</h4><a href="trabajos.html" data-t="pie.trabajos">Trabajos</a><a href="index.html#quienes" data-t="nav.quienes">Quiénes somos</a><a href="index.html#contacto" data-t="nav.contacto">Contacto</a></nav>
+    <nav aria-label="Legal"><h4 data-t="pie.legal">Legal</h4><a href="aviso-legal.html" data-t="pie.aviso">Aviso legal</a><a href="privacidad.html" data-t="pie.privacidad">Privacidad</a></nav>
+  </div>
+  <p class="pie-abajo" data-t="pie.derechos">© 2026 Off-Plan Studio</p>
 </footer>
 <dialog class="visor" id="visor" aria-labelledby="visorPie">
   <div class="visor-caja" id="visorCaja"></div>
@@ -37,6 +49,6 @@
   <button class="visor-flecha der" id="visorSig">›</button>
   <div class="visor-pie"><span id="visorPie"></span><span id="visorCuenta"></span></div>
 </dialog>
-<script type="module" src="js/trabajos.js?v=202612301854"></script>
+<script type="module" src="js/trabajos.js?v=202612302032"></script>
 </body>
 </html>
