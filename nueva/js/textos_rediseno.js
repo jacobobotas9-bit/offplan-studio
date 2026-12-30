@@ -1,6 +1,6 @@
 // Textos del rediseño de 2026-12-30 (ES y EN). Se suman a los de textos.js y textos_paginas.js, y mandan sobre ellos.
-import { TEXTOS } from "./textos.js?v=202612302032";
-import "./textos_paginas.js?v=202612302032";
+import { TEXTOS } from "./textos.js?v=202612302035";
+import "./textos_paginas.js?v=202612302035";
 Object.assign(TEXTOS.es, {
  "nav.plano": "Del plano a la imagen",
  "portada.t1": "Enseña tu promoción", "portada.t2": "antes de construirla.",

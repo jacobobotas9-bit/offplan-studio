@@ -1,18 +1,18 @@
 // Off-Plan Studio · web y portfolio interactivo (esqueleto, paso 4 del PLAN).
 // La película de tramos sigue la skill web-fluida: imagen quieta debajo, dos <video> que se alternan,
 // arranque cuando el primer fotograma está en pantalla, precarga con fetch → blob y plan B si no arranca.
-import { TEXTOS, GALERIA } from "./textos.js?v=202612302032";
-import "./textos_paginas.js?v=202612302032";
-import "./textos_rediseno.js?v=202612302032";
-import { TOURS } from "./tours360.js?v=202612302032";
-import { Panorama, traer } from "./panorama.js?v=202612302032";
-import * as sonido from "./sonido.js?v=202612302032";
-import { PLANTA5 } from "./planta5.js?v=202612302032";
-import { CASAS, PUNTOS_VILLA, ESTANCIAS } from "./villa.js?v=202612302032";
-import { CINE } from "./cine.js?v=202612302032";
-import { montarMenu } from "./menu.js?v=202612302032";
-import { montarPlano } from "./plano.js?v=202612302032";
-import { descripcion } from "./descripcion.js?v=202612302032";
+import { TEXTOS, GALERIA } from "./textos.js?v=202612302035";
+import "./textos_paginas.js?v=202612302035";
+import "./textos_rediseno.js?v=202612302035";
+import { TOURS } from "./tours360.js?v=202612302035";
+import { Panorama, traer } from "./panorama.js?v=202612302035";
+import * as sonido from "./sonido.js?v=202612302035";
+import { PLANTA5 } from "./planta5.js?v=202612302035";
+import { CASAS, PUNTOS_VILLA, ESTANCIAS } from "./villa.js?v=202612302035";
+import { CINE } from "./cine.js?v=202612302035";
+import { montarMenu } from "./menu.js?v=202612302035";
+import { montarPlano } from "./plano.js?v=202612302035";
+import { descripcion } from "./descripcion.js?v=202612302035";
 
 // Un solo clip continuo (Unreal) en vez de t5_edificio + t6_dron + t7_torre; acaba en el encuadre «torre». false = comportamiento anterior.
 const EDIFICIO_CONTINUO = true;
@@ -867,4 +867,4 @@ irAlAncla();
 if (document.readyState !== "complete") addEventListener("load", irAlAncla, { once: true });
 
 // prueba automática del recorrido (solo en local, con ?autoprueba=<puerto>)
-if (new URLSearchParams(location.search).has("autoprueba")) import("./autoprueba.js?v=202612302032");
+if (new URLSearchParams(location.search).has("autoprueba")) import("./autoprueba.js?v=202612302035");
